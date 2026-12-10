@@ -17,6 +17,10 @@ jobs:
           channel: stable
           cache: true
 
+      # SPM plugin resource bundles demand a signing team even with --no-codesign;
+      # CocoaPods builds them unsigned.
+      - run: flutter config --no-enable-swift-package-manager
+
       - run: flutter pub get
 
       - name: Build iOS (no codesign)
