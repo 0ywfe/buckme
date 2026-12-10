@@ -64,7 +64,7 @@ class _HomeScreenState extends State<HomeScreen> with RouteAware {
     if (!await MapsService.openAtmSearch()) {
       messenger.showSnackBar(const SnackBar(
         behavior: SnackBarBehavior.floating,
-        content: Text('Impossibile aprire Google Maps'),
+        content: Text('Couldn\'t open Google Maps'),
       ));
     }
   }
@@ -113,7 +113,7 @@ class _HomeScreenState extends State<HomeScreen> with RouteAware {
                         children: [
                           BalanceCard(
                             amount: current == null ? '' : MoneyFormat.amount(current.balance),
-                            pillLabel: 'Conto corrente',
+                            pillLabel: 'Checking Account',
                             onTap: () => Navigator.of(context).pushNamed(AppRoutes.currentAccount),
                           ),
                           const SizedBox(height: AppDimens.cardGap),
@@ -128,7 +128,7 @@ class _HomeScreenState extends State<HomeScreen> with RouteAware {
                           ),
                           Padding(
                             padding: const EdgeInsets.fromLTRB(4, 16, 4, 10),
-                            child: Text('Domande frequenti', style: AppTypography.sectionLabel),
+                            child: Text('FAQs', style: AppTypography.sectionLabel),
                           ),
                           for (final item in content.faqs) ...[
                             FaqTile(label: item.question, onTap: () => _openFaq(item)),

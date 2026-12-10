@@ -51,8 +51,8 @@ class _TransferAmountScreenState extends State<TransferAmountScreen> {
     setState(() => _sending = false);
     await SuccessSheet.show(
       context,
-      title: "Soldi buckati!",
-      message: '${MoneyFormat.amount(amount)} spostati nel conto per famiglie',
+      title: 'Bucking Complete',
+      message: 'Money successfully moved!',
     );
     if (mounted) Navigator.of(context).pop();
   }
@@ -70,7 +70,7 @@ class _TransferAmountScreenState extends State<TransferAmountScreen> {
       resizeToAvoidBottomInset: false,
       body: Column(
         children: [
-          const AppNavBar(title: 'Quantità'),
+          const AppNavBar(title: 'Amount'),
           Expanded(
             child: PatternBackground(
               child: Stack(
@@ -123,18 +123,18 @@ class _TransferAmountScreenState extends State<TransferAmountScreen> {
                           children: [
                             if (locked)
                               AppButton(
-                                label: "Buckati 'sti soldi",
+                                label: 'Buck Yourself',
                                 locked: true,
                                 onTap: () => _explainLock(context),
                               )
                             else
                               AppButton.primary(
-                                label: "Buckati 'sti soldi",
+                                label: 'Buck Yourself',
                                 loading: _sending,
                                 onTap: validAmount ? _confirm : null,
                               ),
                             AppButton(
-                              label: 'Annulla',
+                              label: 'Cancel',
                               onTap: () => Navigator.of(context).maybePop(),
                             ),
                           ],
@@ -159,7 +159,7 @@ void _explainLock(BuildContext context) {
       const SnackBar(
         behavior: SnackBarBehavior.floating,
         content: Text(
-          'Obiettivo già raggiunto: aumentalo toccando gli avatar in Home',
+          'Goal reached: tap the avatars on Home to raise it',
         ),
       ),
     );
@@ -192,7 +192,7 @@ class _AccountsPreview extends StatelessWidget {
         children: [
           _AccountRow(
             leading: const _MiniCard(),
-            title: Text('Conto corrente', style: label),
+            title: Text('Checking Account', style: label),
             value: Text(MoneyFormat.amount(currentAfter), style: value),
           ),
           const SizedBox(height: 4),
@@ -209,7 +209,7 @@ class _AccountsPreview extends StatelessWidget {
                 ),
                 Pressable(
                   onTap: () =>
-                      UndefinedFlow.notify(context, 'Chevron tra i conti'),
+                      UndefinedFlow.notify(context, 'Swap accounts'),
                   borderRadius: BorderRadius.circular(15),
                   child: Container(
                     width: 28,
@@ -241,7 +241,7 @@ class _AccountsPreview extends StatelessWidget {
               ),
               child: const LineIcon(LineIconType.piggy, size: 22),
             ),
-            title: Text('Conto per famiglie', style: label),
+            title: Text('Family Savings', style: label),
             value: Text(MoneyFormat.amount(familyAfter), style: value),
           ),
           const SizedBox(height: 8),
@@ -268,7 +268,7 @@ class _AccountsPreview extends StatelessWidget {
               ),
               const SizedBox(width: 12),
               Text(
-                'Obiettivo: ${MoneyFormat.amount(goal)}',
+                'Goal ${MoneyFormat.amount(goal)}',
                 style: label.copyWith(color: AppColors.primary),
               ),
             ],

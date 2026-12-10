@@ -61,7 +61,7 @@ class _GoalEditorSheetState extends State<GoalEditorSheet> {
           children: [
             AvatarStack(members: accounts.members, size: 32),
             const SizedBox(width: 12),
-            Expanded(child: Text('Obiettivo di famiglia', style: AppTypography.navTitle)),
+            Expanded(child: Text('Family Goal', style: AppTypography.navTitle)),
           ],
         ),
         const SizedBox(height: 4),
@@ -84,8 +84,8 @@ class _GoalEditorSheetState extends State<GoalEditorSheet> {
               Expanded(
                 child: Text(
                   reached
-                      ? 'Obiettivo già raggiunto con ${MoneyFormat.amount(balance)}'
-                      : 'Mancano ${MoneyFormat.amount(goal - balance)} all\'obiettivo',
+                      ? 'Goal already reached with ${MoneyFormat.amount(balance)}'
+                      : '${MoneyFormat.amount(goal - balance)} to next goal',
                   style: AppTypography.bodySecondary,
                 ),
               ),
@@ -93,8 +93,8 @@ class _GoalEditorSheetState extends State<GoalEditorSheet> {
           ),
         ),
         const SizedBox(height: 6),
-        AppButton.primary(label: 'Salva obiettivo', loading: _saving, onTap: goal > 0 ? _save : null),
-        AppButton(label: 'Annulla', onTap: () => Navigator.of(context).pop()),
+        AppButton.primary(label: 'Save Goal', loading: _saving, onTap: goal > 0 ? _save : null),
+        AppButton(label: 'Cancel', onTap: () => Navigator.of(context).pop()),
       ],
     );
   }

@@ -19,7 +19,7 @@ class CurrentAccountScreen extends StatelessWidget {
     return Scaffold(
       body: Column(
         children: [
-          const AppNavBar(title: 'Conto corrente'),
+          const AppNavBar(title: 'Checking Account'),
           Expanded(
             child: PatternBackground(
               child: Stack(
@@ -33,7 +33,7 @@ class CurrentAccountScreen extends StatelessWidget {
                         final c = accounts.current;
                         return BalanceCard(
                           amount: c == null ? '' : MoneyFormat.amount(c.balance),
-                          pillLabel: c == null ? '' : 'Limite: ${MoneyFormat.amount(c.limit)}',
+                          pillLabel: c == null ? '' : 'Limit ${MoneyFormat.amount(c.limit)}',
                         );
                       },
                     ),
@@ -43,15 +43,15 @@ class CurrentAccountScreen extends StatelessWidget {
                     child: ActionSheet(
                       children: [
                         AppButton.primary(
-                          label: 'Paga qualcuno',
+                          label: 'Pay Someone',
                           onTap: () => Navigator.of(context).pushNamed(AppRoutes.pay),
                         ),
                         AppButton(
-                          label: "Buckati 'sti soldi",
+                          label: 'Buck Yourself',
                           onTap: () => Navigator.of(context).pushNamed(AppRoutes.transfer),
                         ),
                         AppButton(
-                          label: 'Vedi transazioni',
+                          label: 'View Transactions',
                           onTap: () => Navigator.of(context).pushNamed(AppRoutes.transactions),
                         ),
                       ],

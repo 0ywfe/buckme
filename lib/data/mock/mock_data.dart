@@ -37,7 +37,7 @@ abstract final class MockData {
     balance: 5000,
     goal: 5000,
     levels: [
-      SavingsLevel(name: 'Bucko di un quattrino', threshold: 5000, unlocked: true),
+      SavingsLevel(name: "Buckin' Broke", threshold: 5000, unlocked: true),
       SavingsLevel(name: '', threshold: 0, unlocked: false),
       SavingsLevel(name: '', threshold: 0, unlocked: false),
       SavingsLevel(name: '', threshold: 0, unlocked: false),
@@ -59,39 +59,39 @@ abstract final class MockData {
   static const faqs = [
     FaqItem(
       id: 'limits',
-      question: 'Come funzionano i limiti?',
+      question: 'How do limits work?',
       answer: [
-        'Se raggiungi il saldo massimo, i pagamenti in arrivo rimarranno in sospeso '
-            'finché sul conto non ci sarà lo spazio necessario per eseguire l\'accredito.',
-        'Puoi prelevare da uno sportello automatico o trasferire soldi al tuo conto di '
-            'risparmio per famiglie per liberare spazio.',
+        'If you hit your balance limit, any incoming payments will remain pending '
+            'until there is space in your account for the full deposit.',
+        'You can withdraw cash at an ATM or transfer funds to your Family Savings '
+            'account to free up space.',
       ],
     ),
     FaqItem(
       id: 'upgrade',
-      question: 'Ogni quanto sarà possibile fare un upgrade al mio conto?',
+      question: 'When will my account upgrade?',
       answer: [
-        'Tutti gli account BuckMe includono un conto corrente, un conto di risparmio per '
-            'famiglie e l\'accesso agli sportelli automatici di tutta la Leonida.',
-        'Ai nostri clienti più affezionati offriamo periodicamente degli upgrade che danno '
-            'accesso a determinati vantaggi, come un limite di saldo più alto, sconti e '
-            'commissioni più basse.',
+        'All BuckMe accounts include a checking account, a Family Savings account, '
+            'and access to ATMs across Leonida.',
+        'We periodically offer our loyal customers account upgrades that unlock '
+            'special perks, like increased balance limits, discounts, and lower '
+            'maintenance fees.',
       ],
     ),
     FaqItem(
       id: 'family',
-      question: 'Come funziona il conto di risparmio per famiglie?',
+      question: 'How does the Family Savings account work?',
       answer: [
-        'Prepara te e la tua famiglia a un futuro migliore grazie al conto di risparmio '
-            'per famiglie.',
-        'Qualsiasi somma depositata in questo conto è bloccata e non può essere prelevata. '
-            'Controlla il tuo conto di risparmio per famiglie per saperne di più e scopri '
-            'quanto devi risparmiare per raggiungere il prossimo traguardo.',
+        'Prepare you and your family for a brighter future by saving with the '
+            'Family Savings account.',
+        'Any deposits you make into this account are locked in and can\'t be '
+            'withdrawn. Check your Family Savings account to learn more and see how '
+            'much you need to save to reach your next milestone.',
       ],
     ),
     FaqItem(
       id: 'family-video',
-      question: 'Video del conto di risparmio per famiglie',
+      question: 'Family Savings Video',
       kind: FaqKind.video,
     ),
   ];

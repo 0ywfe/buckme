@@ -37,7 +37,7 @@ class FaqScreen extends StatelessWidget {
             Padding(
               padding: const EdgeInsets.fromLTRB(20, 8, 20, 14),
               child: AppButton.primary(
-                label: 'OK',
+                label: 'Got It',
                 onTap: () => Navigator.of(context).maybePop(),
               ),
             ),

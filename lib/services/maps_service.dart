@@ -5,7 +5,7 @@ import 'package:url_launcher/url_launcher.dart';
 abstract final class MapsService {
   static final Uri _atmSearch = Uri.https('www.google.com', '/maps/search/', {
     'api': '1',
-    'query': 'sportello bancomat',
+    'query': 'ATM',
   });
 
   /// Opens Google Maps (app if installed, browser otherwise).

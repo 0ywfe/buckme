@@ -67,7 +67,7 @@ class AppNavBar extends StatelessWidget {
                 bottom: 0,
                 child: IconButton(
                   onPressed: onBack ?? () => Navigator.of(context).maybePop(),
-                  tooltip: 'Indietro',
+                  tooltip: 'Back',
                   icon: const Icon(Icons.arrow_back_ios_new_rounded,
                       size: 22, color: AppColors.primary),
                 ),

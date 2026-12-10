@@ -74,7 +74,7 @@ abstract final class UndefinedFlow {
     ScaffoldMessenger.maybeOf(context)
       ?..hideCurrentSnackBar()
       ..showSnackBar(SnackBar(
-        content: Text('"$action": schermata non presente negli asset (docs/02)'),
+        content: Text('"$action": screen not in the reference photos'),
         duration: const Duration(seconds: 2),
         behavior: SnackBarBehavior.floating,
       ));

@@ -29,7 +29,7 @@ class FamilySavingsCard extends StatelessWidget {
     final a = account;
     return Pressable(
       onTap: onTap,
-      semanticLabel: 'Conto per famiglie',
+      semanticLabel: 'Family Savings',
       child: AppCard(
         padding: const EdgeInsets.fromLTRB(10, 10, 10, 12),
         child: Column(
@@ -60,12 +60,12 @@ class FamilySavingsCard extends StatelessWidget {
             ),
             const SizedBox(height: 9),
             Text(
-              a == null ? '' : 'Obiettivo: ${MoneyFormat.amount(a.goal)}',
+              a == null ? '' : 'Goal ${MoneyFormat.amount(a.goal)}',
               style: AppTypography.bodySecondary,
             ),
             const SizedBox(height: 8),
             const OutlinePill(
-              label: 'Conto per famiglie',
+              label: 'Family Savings',
               icon: LineIcon(LineIconType.piggy, size: 21),
             ),
           ],

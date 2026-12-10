@@ -34,7 +34,7 @@ class _PayScreenState extends State<PayScreen> {
     return Scaffold(
       body: Column(
         children: [
-          const AppNavBar(title: 'Paga qualcuno'),
+          const AppNavBar(title: 'Pay Someone'),
           Expanded(
             child: PatternBackground(
               child: ListenableBuilder(
@@ -66,7 +66,7 @@ class _PayScreenState extends State<PayScreen> {
                           children: [
                             const _SuggestedIcon(size: 26),
                             const SizedBox(width: 10),
-                            Text('Suggeriti', style: AppTypography.body.copyWith(fontSize: 18)),
+                            Text('Suggested', style: AppTypography.body.copyWith(fontSize: 18)),
                           ],
                         ),
                       ),
@@ -85,7 +85,7 @@ class _PayScreenState extends State<PayScreen> {
                       _SearchField(onChanged: (v) => setState(() => _query = v)),
                       Padding(
                         padding: const EdgeInsets.fromLTRB(4, 18, 4, 10),
-                        child: Text('Tutti i contatti', style: AppTypography.sectionLabel),
+                        child: Text('All Contacts', style: AppTypography.sectionLabel),
                       ),
                       for (final c in filtered) ...[
                         _ContactRow(contact: c, onTap: () => _open(c)),
@@ -95,7 +95,7 @@ class _PayScreenState extends State<PayScreen> {
                         Padding(
                           padding: const EdgeInsets.symmetric(vertical: 24),
                           child: Text(
-                            'Nessun contatto trovato',
+                            'No contacts found',
                             textAlign: TextAlign.center,
                             style: AppTypography.bodySecondary,
                           ),
@@ -182,7 +182,7 @@ class _ContactRow extends StatelessWidget {
                   border: Border.all(color: AppColors.primary.withValues(alpha: 0.5)),
                 ),
                 child: Text(
-                  'Famiglia',
+                  'Family',
                   style: AppTypography.bodySecondary.copyWith(fontSize: 12, color: AppColors.primary),
                 ),
               ),
@@ -206,7 +206,7 @@ class _SearchField extends StatelessWidget {
       style: AppTypography.body,
       cursorColor: AppColors.primary,
       decoration: InputDecoration(
-        hintText: 'Cerca nome o @utente',
+        hintText: 'Search name or @username',
         hintStyle: AppTypography.bodySecondary,
         prefixIcon: const Icon(Icons.search_rounded, color: AppColors.textSecondary),
         filled: true,

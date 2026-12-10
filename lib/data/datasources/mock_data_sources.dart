@@ -41,13 +41,13 @@ class MockBankingDataSource implements BankingDataSource {
   @override
   Future<void> updateFamilyGoal(int goal) async {
     await Future.delayed(latency);
-    if (goal <= 0) throw ArgumentError.value(goal, 'goal', 'Obiettivo non valido');
+    if (goal <= 0) throw ArgumentError.value(goal, 'goal', 'Invalid goal');
     _family = _family.copyWith(goal: goal);
   }
 
   void _checkAmount(int amount) {
     if (amount <= 0 || amount > _current.balance) {
-      throw ArgumentError.value(amount, 'amount', 'Importo non valido');
+      throw ArgumentError.value(amount, 'amount', 'Invalid amount');
     }
   }
 

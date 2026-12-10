@@ -44,7 +44,7 @@ class _FamilyAccountScreenState extends State<FamilyAccountScreen> with RouteAwa
     return Scaffold(
       body: Column(
         children: [
-          const AppNavBar(title: 'Conto per famiglie'),
+          const AppNavBar(title: 'Family Savings'),
           Expanded(
             child: DecoratedBox(
               decoration: const BoxDecoration(
@@ -85,11 +85,11 @@ class _FamilyAccountScreenState extends State<FamilyAccountScreen> with RouteAwa
                     child: ActionSheet(
                       children: [
                         AppButton.primary(
-                          label: "Buckati 'sti soldi",
+                          label: 'Buck Yourself',
                           onTap: () => Navigator.of(context).pushNamed(AppRoutes.transfer),
                         ),
                         AppButton(
-                          label: 'Vedi transazioni',
+                          label: 'View Transactions',
                           onTap: () => Navigator.of(context).pushNamed(AppRoutes.transactions),
                         ),
                       ],
@@ -142,8 +142,8 @@ class _LevelSummary extends StatelessWidget {
             const SizedBox(height: 14),
             Text(
               account.goalReached
-                  ? 'Obiettivo disponibile raggiunto!'
-                  : "Mancano ${MoneyFormat.amount(account.missingToGoal)} all'obiettivo",
+                  ? 'Available goal reached!'
+                  : '${MoneyFormat.amount(account.missingToGoal)} to next goal',
               style: AppTypography.body,
               textAlign: TextAlign.center,
             ),

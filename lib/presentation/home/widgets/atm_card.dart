@@ -30,7 +30,7 @@ class AtmCard extends StatelessWidget {
                     padding: const EdgeInsets.only(right: 4),
                     child: FittedBox(
                       fit: BoxFit.scaleDown,
-                      child: Text('Trova sportello', style: AppTypography.cardTitle),
+                      child: Text('ATM Finder', style: AppTypography.cardTitle),
                     ),
                   ),
                 ),
@@ -39,7 +39,7 @@ class AtmCard extends StatelessWidget {
           ),
           const SizedBox(height: 6),
           OutlinePill(
-            label: 'Imposta la destinazione',
+            label: 'Set Destination',
             icon: const LineIcon(LineIconType.cash, size: 21),
             onTap: onSetDestination,
           ),

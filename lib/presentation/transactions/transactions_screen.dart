@@ -22,7 +22,7 @@ class TransactionsScreen extends StatelessWidget {
     return Scaffold(
       body: Column(
         children: [
-          const AppNavBar(title: 'Transazioni'),
+          const AppNavBar(title: 'Transactions'),
           Expanded(
             child: PatternBackground(
               child: Scrollbar(
@@ -43,7 +43,7 @@ class TransactionsScreen extends StatelessWidget {
                         if (i == 0) {
                           return Padding(
                             padding: const EdgeInsets.only(left: 2),
-                            child: Text('Tutte', style: AppTypography.bodySecondary),
+                            child: Text('All', style: AppTypography.bodySecondary),
                           );
                         }
                         return _TransactionCard(transaction: items[i - 1]);
@@ -70,7 +70,7 @@ class _TransactionCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Pressable(
-      onTap: () => UndefinedFlow.notify(context, 'Dettaglio transazione'),
+      onTap: () => UndefinedFlow.notify(context, 'Transaction detail'),
       borderRadius: BorderRadius.circular(_radius),
       child: AppCard(
         radius: _radius,

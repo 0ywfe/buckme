@@ -45,8 +45,8 @@ class _PayAmountScreenState extends State<PayAmountScreen> {
     setState(() => _sending = false);
     await SuccessSheet.show(
       context,
-      title: 'Pagamento inviato',
-      message: '${MoneyFormat.amount(amount)} a ${widget.contact.name}',
+      title: 'Payment Sent',
+      message: '${MoneyFormat.amount(amount)} to ${widget.contact.name}',
     );
     if (!mounted) return;
     // Back to Conto corrente, whose card already shows the new balance.
@@ -63,7 +63,7 @@ class _PayAmountScreenState extends State<PayAmountScreen> {
       resizeToAvoidBottomInset: false,
       body: Column(
         children: [
-          const AppNavBar(title: 'Paga qualcuno'),
+          const AppNavBar(title: 'Pay Someone'),
           Expanded(
             child: PatternBackground(
               child: Stack(
@@ -97,13 +97,13 @@ class _PayAmountScreenState extends State<PayAmountScreen> {
                           children: [
                             AppButton.primary(
                               label: valid
-                                  ? 'Paga ${MoneyFormat.amount(amount)}'
-                                  : (amount > balance ? 'Saldo insufficiente' : 'Inserisci un importo'),
+                                  ? 'Pay ${MoneyFormat.amount(amount)}'
+                                  : (amount > balance ? 'Insufficient funds' : 'Enter an amount'),
                               loading: _sending,
                               onTap: valid ? _pay : null,
                             ),
                             AppButton(
-                              label: 'Annulla',
+                              label: 'Cancel',
                               onTap: () => Navigator.of(context).maybePop(),
                             ),
                           ],
@@ -150,9 +150,9 @@ class _FromAccount extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text('Da: Conto corrente', style: AppTypography.body),
+                Text('From: Checking Account', style: AppTypography.body),
                 const SizedBox(height: 2),
-                Text('Disponibile ${MoneyFormat.amount(balance)}', style: AppTypography.bodySecondary.copyWith(fontSize: 14)),
+                Text('Available ${MoneyFormat.amount(balance)}', style: AppTypography.bodySecondary.copyWith(fontSize: 14)),
               ],
             ),
           ),
