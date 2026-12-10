@@ -28,7 +28,7 @@ jobs:
         run: |
           pip install --quiet torch --index-url https://download.pytorch.org/whl/cpu
           pip install --quiet numpy pillow
-          sudo apt-get install -y -qq ffmpeg > /dev/null
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null
 
       - name: Fetch realesr-animevideov3 weights
         run: curl -sSL -o weights.pth https://github.com/xinntao/Real-ESRGAN/releases/download/v0.2.5.0/realesr-animevideov3.pth
@@ -51,7 +51,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - run: sudo apt-get install -y -qq ffmpeg > /dev/null
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null
 
       - uses: actions/download-artifact@v4
         with:

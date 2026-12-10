@@ -1,57 +1,60 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:video_player/video_player.dart';
 
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_theme.dart';
-import 'family_savings_video_data.dart';
 
-/// "Family Savings Video": the in-game ad, replayed from a burst of photos of
-/// it. Each frame is shown from its own capture time and the lyrics run as
-/// subtitles (family_savings_video_data.dart). Tap to pause or resume; once it
-/// ends, a tap replays it.
+/// "Family Savings Video": the in-game ad with its audio, cut from a capture
+/// of the in-game phone (screen tracked, straightened and level-corrected).
+/// Tap to pause or resume; once it ends, a tap replays it.
 class VideoScreen extends StatefulWidget {
   const VideoScreen({super.key});
+
+  static const asset = 'assets/video/family_savings.mp4';
 
   @override
   State<VideoScreen> createState() => _VideoScreenState();
 }
 
-class _VideoScreenState extends State<VideoScreen>
-    with SingleTickerProviderStateMixin {
-  late final AnimationController _clock = AnimationController(
-    vsync: this,
-    duration: const Duration(milliseconds: familySavingsVideoDurationMs),
+class _VideoScreenState extends State<VideoScreen> {
+  final VideoPlayerController _controller = VideoPlayerController.asset(
+    VideoScreen.asset,
   );
-  bool _started = false;
+  Object? _error;
 
   @override
-  void didChangeDependencies() {
-    super.didChangeDependencies();
-    if (_started) return;
-    _started = true;
-    // Decode every frame up front so playback never waits on a JPEG.
-    final precaches = [
-      for (var i = 0; i < familySavingsVideoFrameStartsMs.length; i++)
-        precacheImage(AssetImage(familySavingsVideoFrameAsset(i)), context),
-    ];
-    Future.wait(precaches).whenComplete(() {
-      if (mounted) _clock.forward();
-    });
+  void initState() {
+    super.initState();
+    _start();
+  }
+
+  Future<void> _start() async {
+    try {
+      await _controller.initialize();
+      if (!mounted) return;
+      setState(() {});
+      await _controller.play();
+    } on PlatformException catch (e) {
+      if (mounted) setState(() => _error = e);
+    }
   }
 
   void _togglePlay() {
-    if (_clock.isAnimating) {
-      _clock.stop();
-    } else if (_clock.value >= 1) {
-      _clock.forward(from: 0);
+    final value = _controller.value;
+    if (!value.isInitialized) return;
+    if (value.isPlaying) {
+      _controller.pause();
+    } else if (value.position >= value.duration) {
+      _controller.seekTo(Duration.zero).then((_) => _controller.play());
     } else {
-      _clock.forward();
+      _controller.play();
     }
   }
 
   @override
   void dispose() {
-    _clock.dispose();
+    _controller.dispose();
     super.dispose();
   }
 
@@ -65,98 +68,53 @@ class _VideoScreenState extends State<VideoScreen>
         body: GestureDetector(
           behavior: HitTestBehavior.opaque,
           onTap: _togglePlay,
-          child: AnimatedBuilder(
-            animation: _clock,
-            builder: (context, _) {
-              final ms = (_clock.value * familySavingsVideoDurationMs).round();
-              final cue = _cueAt(ms);
-              return Stack(
-                children: [
-                  Positioned.fill(
-                    child: Image.asset(
-                      familySavingsVideoFrameAsset(_frameAt(ms)),
-                      fit: BoxFit.cover,
-                      gaplessPlayback: true,
+          child: Stack(
+            children: [
+              Positioned.fill(child: _video()),
+              Positioned(
+                left: 4,
+                right: 4,
+                bottom: 6 + bottom,
+                child: SizedBox(
+                  height: 12,
+                  child: ValueListenableBuilder<VideoPlayerValue>(
+                    valueListenable: _controller,
+                    builder: (context, value, _) => CustomPaint(
+                      painter: _ProgressPainter(_fraction(value)),
                     ),
                   ),
-                  if (cue != null)
-                    Positioned(
-                      left: 16,
-                      right: 16,
-                      bottom: 40 + bottom,
-                      child: _Subtitle(text: cue.text),
-                    ),
-                  Positioned(
-                    left: 4,
-                    right: 4,
-                    bottom: 6 + bottom,
-                    child: SizedBox(
-                      height: 12,
-                      child: CustomPaint(
-                        painter: _ProgressPainter(_clock.value),
-                      ),
-                    ),
-                  ),
-                ],
-              );
-            },
+                ),
+              ),
+            ],
           ),
         ),
       ),
     );
   }
-}
 
-/// Index of the last frame whose start time is at or before [ms].
-int _frameAt(int ms) {
-  var lo = 0, hi = familySavingsVideoFrameStartsMs.length - 1;
-  while (lo < hi) {
-    final mid = (lo + hi + 1) >> 1;
-    if (familySavingsVideoFrameStartsMs[mid] <= ms) {
-      lo = mid;
-    } else {
-      hi = mid - 1;
+  Widget _video() {
+    if (_error != null) {
+      return const Center(
+        child: Text('Video unavailable', style: TextStyle(color: Colors.white)),
+      );
     }
-  }
-  return lo;
-}
-
-VideoCue? _cueAt(int ms) {
-  for (final cue in familySavingsVideoCues) {
-    if (ms >= cue.startMs && ms < cue.endMs) return cue;
-  }
-  return null;
-}
-
-class _Subtitle extends StatelessWidget {
-  const _Subtitle({required this.text});
-
-  final String text;
-
-  @override
-  Widget build(BuildContext context) {
-    return Center(
-      child: DecoratedBox(
-        decoration: BoxDecoration(
-          color: Colors.black.withValues(alpha: 0.55),
-          borderRadius: BorderRadius.circular(6),
-        ),
-        child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
-          child: Text(
-            text,
-            textAlign: TextAlign.center,
-            style: const TextStyle(
-              color: Colors.white,
-              fontSize: 16,
-              fontWeight: FontWeight.w600,
-              height: 1.3,
-            ),
-          ),
-        ),
+    final value = _controller.value;
+    if (!value.isInitialized) return const SizedBox.shrink();
+    return FittedBox(
+      fit: BoxFit.cover,
+      child: SizedBox(
+        width: value.size.width,
+        height: value.size.height,
+        child: VideoPlayer(_controller),
       ),
     );
   }
+}
+
+double _fraction(VideoPlayerValue value) {
+  final total = value.duration.inMilliseconds;
+  if (total <= 0) return 0;
+  return (value.position.inMilliseconds / total).clamp(0.0, 1.0);
 }
 
 class _ProgressPainter extends CustomPainter {

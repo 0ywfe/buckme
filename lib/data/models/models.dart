@@ -12,15 +12,41 @@ class FamilyMember {
   final String? avatarAsset;
 }
 
+/// BuckMe account level. Standard is the early-game account; Premium is the
+/// black-card account with Perks (both seen in the reference photos).
+enum AccountTier {
+  standard('Standard'),
+  premium('Premium');
+
+  const AccountTier(this.label);
+  final String label;
+
+  AccountTier get next => AccountTier.values[(index + 1) % AccountTier.values.length];
+}
+
 class CurrentAccount {
-  const CurrentAccount({required this.id, required this.balance, required this.limit});
+  const CurrentAccount({
+    required this.id,
+    required this.balance,
+    required this.limit,
+    this.tier = AccountTier.standard,
+  });
 
   final String id;
   final int balance;
   final int limit;
+  final AccountTier tier;
 
   CurrentAccount copyWith({int? balance}) =>
-      CurrentAccount(id: id, balance: balance ?? this.balance, limit: limit);
+      CurrentAccount(id: id, balance: balance ?? this.balance, limit: limit, tier: tier);
+}
+
+/// A Premium perk: a partner brand and its discount.
+class Perk {
+  const Perk({required this.brand, required this.label});
+
+  final String brand;
+  final String label;
 }
 
 class SavingsLevel {

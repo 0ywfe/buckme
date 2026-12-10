@@ -5,13 +5,34 @@ import 'banking_data_source.dart';
 /// In-memory implementation with a small artificial latency so loading
 /// states behave like a real network source.
 class MockBankingDataSource implements BankingDataSource {
-  MockBankingDataSource({this.latency = const Duration(milliseconds: 250)});
+  MockBankingDataSource({
+    this.latency = const Duration(milliseconds: 250),
+    AccountTier tier = AccountTier.standard,
+  }) {
+    _load(tier);
+  }
 
   final Duration latency;
 
-  CurrentAccount _current = MockData.currentAccount;
-  FamilySavingsAccount _family = MockData.familyAccount;
-  final List<Transaction> _transactions = MockData.transactions;
+  late CurrentAccount _current;
+  late FamilySavingsAccount _family;
+  late List<Transaction> _transactions;
+
+  void _load(AccountTier tier) {
+    _current = MockData.currentAccountFor(tier);
+    _family = MockData.familyAccountFor(tier);
+    _transactions = MockData.transactionsFor(tier);
+  }
+
+  @override
+  Future<void> selectTier(AccountTier tier) async {
+    await Future.delayed(latency);
+    _load(tier);
+  }
+
+  @override
+  Future<List<Perk>> fetchPerks() =>
+      _delay(_current.tier == AccountTier.premium ? MockData.premiumPerks : const <Perk>[]);
 
   Future<T> _delay<T>(T value) => Future.delayed(latency, () => value);
 

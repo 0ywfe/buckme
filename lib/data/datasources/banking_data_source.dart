@@ -17,6 +17,11 @@ abstract interface class BankingDataSource {
   Future<void> payContact(String contactId, int amount);
 
   Future<void> updateFamilyGoal(int goal);
+
+  /// Switches the account level (demo: loads that level's data set).
+  Future<void> selectTier(AccountTier tier);
+
+  Future<List<Perk>> fetchPerks();
 }
 
 abstract interface class ContentDataSource {

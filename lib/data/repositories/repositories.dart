@@ -13,6 +13,8 @@ abstract interface class AccountRepository {
   Future<List<Contact>> getContacts();
   Future<void> payContact(String contactId, int amount);
   Future<void> updateFamilyGoal(int goal);
+  Future<void> selectTier(AccountTier tier);
+  Future<List<Perk>> getPerks();
 }
 
 abstract interface class ContentRepository {
@@ -48,6 +50,12 @@ class DefaultAccountRepository implements AccountRepository {
 
   @override
   Future<void> updateFamilyGoal(int goal) => _source.updateFamilyGoal(goal);
+
+  @override
+  Future<void> selectTier(AccountTier tier) => _source.selectTier(tier);
+
+  @override
+  Future<List<Perk>> getPerks() => _source.fetchPerks();
 }
 
 class DefaultContentRepository implements ContentRepository {

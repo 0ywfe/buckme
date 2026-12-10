@@ -18,9 +18,18 @@ class AccountsController extends ChangeNotifier {
   List<FamilyMember> members = const [];
   List<Transaction> transactions = const [];
   List<Contact> contacts = const [];
+  List<Perk> perks = const [];
   Object? error;
 
   bool get isReady => status == LoadStatus.ready;
+  AccountTier get tier => current?.tier ?? AccountTier.standard;
+
+  /// Demo switch between account levels (tap the logo on Home).
+  Future<void> switchTier() async {
+    await _repository.selectTier(tier.next);
+    status = LoadStatus.idle;
+    await load();
+  }
 
   Future<void> load() async {
     if (status == LoadStatus.loading) return;
@@ -37,6 +46,7 @@ class AccountsController extends ChangeNotifier {
       members = results[2] as List<FamilyMember>;
       transactions = await _repository.getTransactions(family!.id);
       contacts = await _repository.getContacts();
+      perks = await _repository.getPerks();
       status = LoadStatus.ready;
     } catch (e) {
       error = e;
