@@ -65,7 +65,7 @@ abstract final class MockData {
     balance: 5000,
     goal: 5000,
     levels: [
-      SavingsLevel(name: "Buckin' Broke", threshold: 5000, unlocked: true),
+      SavingsLevel(name: 'Bucked Dry', threshold: 5000, unlocked: true),
       SavingsLevel(name: '', threshold: 0, unlocked: false),
       SavingsLevel(name: '', threshold: 0, unlocked: false),
       SavingsLevel(name: '', threshold: 0, unlocked: false),
@@ -80,8 +80,8 @@ abstract final class MockData {
     balance: 1000000,
     goal: 2000000,
     levels: [
-      SavingsLevel(name: "Buckin' Broke", threshold: 5000, unlocked: true),
-      SavingsLevel(name: 'Bucked Dry', threshold: 100000, unlocked: true),
+      SavingsLevel(name: 'Bucked Dry', threshold: 5000, unlocked: true),
+      SavingsLevel(name: '', threshold: 100000, unlocked: true),
       SavingsLevel(name: '', threshold: 500000, unlocked: true),
       SavingsLevel(name: "Buckin' Set", threshold: 1000000, unlocked: true),
       SavingsLevel(name: 'Rich as Buck', threshold: 2000000, unlocked: false),

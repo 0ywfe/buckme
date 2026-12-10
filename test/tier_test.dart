@@ -11,9 +11,10 @@ void main() {
       expect(MoneyFormat.amount(171180, signed: true), r'+$171,180');
     });
 
-    test('compact shortens round millions only', () {
+    test('compact shortens round millions and thousands', () {
       expect(MoneyFormat.compact(2000000), r'$2M');
-      expect(MoneyFormat.compact(15000), r'$15,000');
+      expect(MoneyFormat.compact(15000), r'$15K');
+      expect(MoneyFormat.compact(5000), r'$5K');
       expect(MoneyFormat.compact(1500000), r'$1,500,000');
     });
   });

@@ -78,7 +78,7 @@ class MascotPainter extends CustomPainter {
     if (crowned) _paintCrown(canvas);
     canvas.restore();
 
-    if (MascotTimeline.coinVisible(t)) {
+    if (!crowned && MascotTimeline.coinVisible(t)) {
       canvas.save();
       canvas.translate(cx, groundY);
       canvas.scale(s);
@@ -137,6 +137,10 @@ class MascotPainter extends CustomPainter {
   }
 
   void _paintFace(Canvas canvas, double t, double lean) {
+    if (crowned) {
+      _paintRichFace(canvas, t);
+      return;
+    }
     final lid = MascotTimeline.lid(t);
     final gaze = MascotTimeline.gazeDown(t);
     _paintEye(canvas, const Offset(49, 76), lid, gaze, left: true, side: lean);
@@ -349,42 +353,132 @@ class MascotPainter extends CustomPainter {
     canvas.drawPath(star, Paint()..color = Colors.white.withValues(alpha: k));
   }
 
-  void _paintCrown(Canvas canvas) {
-    // Sits tilted on the top-right of the bowl (bowl centre 60,78, radius 42).
-    canvas.save();
-    canvas.translate(70, 38);
-    canvas.rotate(0.28);
-    final crown = Path()
-      ..moveTo(-15, 0)
-      ..lineTo(-17, -15)
-      ..lineTo(-8, -7)
-      ..lineTo(0, -19)
-      ..lineTo(8, -7)
-      ..lineTo(17, -15)
-      ..lineTo(15, 0)
-      ..close();
-    canvas.drawPath(
-      crown.shift(const Offset(-2, 1)),
-      Paint()..color = AppColors.coinRim,
-    );
-    canvas.drawPath(crown, Paint()..color = AppColors.coin);
-    canvas.drawRect(
-      const Rect.fromLTRB(-15, -4, 15, 0),
-      Paint()..color = AppColors.coinRim,
-    );
-    for (final x in const [-9.0, 0.0, 9.0]) {
+  // Premium look, from the in-game Premium home (gold crown with a red centre
+  // gem and blue side gems, smug half-closed eyes, cigar with smoke).
+  static const _crownGold = Color(0xFFEDCF52);
+  static const _crownShade = Color(0xFFC79A22);
+  static const _gemRed = Color(0xFFD8323C);
+  static const _gemBlue = Color(0xFF4FB6E8);
+  static const _cigar = Color(0xFFA25C28);
+  static const _cigarDark = Color(0xFF7A4219);
+  static const _cigarBand = Color(0xFF8E2C2C);
+
+  void _paintRichFace(Canvas canvas, double t) {
+    // Half-closed, level lids: the look of someone who no longer checks prices.
+    for (final c in const [Offset(47, 72), Offset(73, 72)]) {
+      final eye = Rect.fromCenter(center: c, width: 22, height: 15);
+      canvas.drawOval(eye, Paint()..color = AppColors.mascotEyeWhite);
+      canvas.save();
+      canvas.clipPath(Path()..addOval(eye));
       canvas.drawCircle(
-        Offset(x, -2),
-        1.8,
-        Paint()..color = const Color(0xFFE0307A),
+        c.translate(2.5, 3),
+        4.2,
+        Paint()..color = AppColors.mascotInk,
+      );
+      canvas.drawRect(
+        Rect.fromLTRB(eye.left - 1, eye.top - 1, eye.right + 1, c.dy - 2.5),
+        Paint()..color = AppColors.mascotLid,
+      );
+      canvas.restore();
+      canvas.drawLine(
+        Offset(eye.left - 0.5, c.dy - 2.2),
+        Offset(eye.right + 0.5, c.dy - 3.2),
+        Paint()
+          ..color = AppColors.mascotInk
+          ..strokeWidth = 2.8
+          ..strokeCap = StrokeCap.round,
       );
     }
+
+    // Puckered lips round the cigar.
+    canvas.drawOval(
+      Rect.fromCenter(center: const Offset(59, 93), width: 12, height: 10),
+      Paint()..color = AppColors.mascotSideDark,
+    );
+
+    // Cigar, pointing out to the right and slightly up.
+    canvas.save();
+    canvas.translate(62, 92.5);
+    canvas.rotate(-0.06);
+    final body = RRect.fromLTRBR(0, -4.5, 40, 4.5, const Radius.circular(4));
+    canvas.drawRRect(body, Paint()..color = _cigar);
+    canvas.drawRect(
+      const Rect.fromLTRB(1, 1.8, 37, 4.5),
+      Paint()..color = _cigarDark,
+    );
+    canvas.drawRect(
+      const Rect.fromLTRB(5, -4.5, 10, 4.5),
+      Paint()..color = _cigarBand,
+    );
+    canvas.drawRRect(
+      RRect.fromLTRBR(35, -4.5, 42, 4.5, const Radius.circular(3)),
+      Paint()..color = const Color(0xFFB9B4AE),
+    );
+    canvas.drawCircle(
+      const Offset(42, 0),
+      2.2,
+      Paint()..color = const Color(0xFFE8E4DE),
+    );
+    canvas.restore();
+
+    // Smoke curling up from the tip, drifting with time.
+    final drift = math.sin(t * 2.2) * 1.6;
+    final smoke = Path()
+      ..moveTo(103, 86)
+      ..cubicTo(99 + drift, 78, 108 + drift, 70, 103 + drift, 60)
+      ..cubicTo(99 + drift, 52, 106, 46, 104 + drift, 36);
+    canvas.drawPath(
+      smoke,
+      Paint()
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 2.2
+        ..strokeCap = StrokeCap.round
+        ..color = const Color(0x88A9A39B),
+    );
+  }
+
+  void _paintCrown(Canvas canvas) {
+    // Sits on the top of the bowl, right of the stem, tipped a little right.
+    canvas.save();
+    canvas.translate(70, 37);
+    canvas.rotate(0.1);
+    canvas.scale(1.3);
+    final crown = Path()
+      ..moveTo(-19, 0)
+      ..lineTo(-21, -17)
+      ..lineTo(-10, -8)
+      ..lineTo(0, -21)
+      ..lineTo(10, -8)
+      ..lineTo(21, -17)
+      ..lineTo(19, 0)
+      ..close();
+    canvas.drawPath(
+      crown.shift(const Offset(-1.5, 1.5)),
+      Paint()..color = _crownShade,
+    );
+    canvas.drawPath(crown, Paint()..color = _crownGold);
+    canvas.drawRRect(
+      RRect.fromLTRBR(-19.5, -5, 19.5, 1, const Radius.circular(1.5)),
+      Paint()..color = _crownShade,
+    );
     for (final tip in const [
-      Offset(-17, -15),
-      Offset(0, -19),
-      Offset(17, -15),
+      Offset(-21, -17),
+      Offset(0, -21),
+      Offset(21, -17),
     ]) {
-      canvas.drawCircle(tip, 2.2, Paint()..color = AppColors.coinLight);
+      canvas.drawCircle(tip, 2.6, Paint()..color = _crownGold);
+    }
+    canvas.drawPath(
+      Path()
+        ..moveTo(0, -14)
+        ..lineTo(3.4, -9)
+        ..lineTo(0, -4)
+        ..lineTo(-3.4, -9)
+        ..close(),
+      Paint()..color = _gemRed,
+    );
+    for (final x in const [-12.0, 12.0]) {
+      canvas.drawCircle(Offset(x, -7), 2.4, Paint()..color = _gemBlue);
     }
     canvas.restore();
   }

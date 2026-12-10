@@ -50,9 +50,12 @@ class HomeHeader extends StatelessWidget {
                       vertical: 4,
                     ),
                     decoration: BoxDecoration(
-                      color: const Color(0xFF1B1A4A),
+                      color: AppColors.primary,
                       borderRadius: BorderRadius.circular(AppDimens.radiusPill),
-                      border: Border.all(color: AppColors.primary, width: 1.5),
+                      border: Border.all(
+                        color: AppColors.primaryDark,
+                        width: 1.5,
+                      ),
                     ),
                     child: Text(
                       tierLabel!,

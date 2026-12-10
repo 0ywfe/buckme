@@ -1,8 +1,11 @@
 /// Formats integer dollars the way the screens do: `14.476$`, `+1.450$`.
 abstract final class MoneyFormat {
-  /// "$2M" for round millions (Premium's "Limit $2M", "Goal $2M"), else [amount].
+  /// "$2M" / "$5K" for round millions / thousands, as the game shows goals
+  /// and limits ("Goal $5K", "Limit $2M"); else [amount].
   static String compact(int value) {
     if (value != 0 && value % 1000000 == 0) return '\$${value ~/ 1000000}M';
+    if (value != 0 && value < 1000000 && value % 1000 == 0)
+      return '\$${value ~/ 1000}K';
     return amount(value);
   }
 

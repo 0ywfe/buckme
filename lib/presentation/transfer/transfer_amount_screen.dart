@@ -265,7 +265,7 @@ class _AccountsPreview extends StatelessWidget {
               ),
               const SizedBox(width: 12),
               Text(
-                'Goal ${MoneyFormat.amount(goal)}',
+                'Goal ${MoneyFormat.compact(goal)}',
                 style: label.copyWith(color: AppColors.primary),
               ),
             ],
