@@ -158,9 +158,7 @@ void _explainLock(BuildContext context) {
     ..showSnackBar(
       const SnackBar(
         behavior: SnackBarBehavior.floating,
-        content: Text(
-          'Goal reached: tap the avatars on Home to raise it',
-        ),
+        content: Text('Goal reached: tap the avatars on Home to raise it'),
       ),
     );
 }
@@ -208,8 +206,7 @@ class _AccountsPreview extends StatelessWidget {
                   ),
                 ),
                 Pressable(
-                  onTap: () =>
-                      UndefinedFlow.notify(context, 'Swap accounts'),
+                  onTap: () => UndefinedFlow.notify(context, 'Swap accounts'),
                   borderRadius: BorderRadius.circular(15),
                   child: Container(
                     width: 28,

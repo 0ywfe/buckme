@@ -35,7 +35,8 @@ class AmountField extends StatefulWidget {
   State<AmountField> createState() => _AmountFieldState();
 }
 
-class _AmountFieldState extends State<AmountField> with SingleTickerProviderStateMixin {
+class _AmountFieldState extends State<AmountField>
+    with SingleTickerProviderStateMixin {
   final _focus = FocusNode();
   final _replaceOnNextEdit = _ReplaceOnFirstEdit();
   late final AnimationController _blink = AnimationController(
@@ -80,7 +81,10 @@ class _AmountFieldState extends State<AmountField> with SingleTickerProviderStat
               builder: (context, value, _) => Row(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  Text(MoneyFormat.amount(int.tryParse(value.text) ?? 0), style: style),
+                  Text(
+                    MoneyFormat.amount(int.tryParse(value.text) ?? 0),
+                    style: style,
+                  ),
                   if (_focus.hasFocus)
                     FadeTransition(
                       opacity: _blink.drive(_BlinkTween()),
@@ -101,7 +105,8 @@ class _AmountFieldState extends State<AmountField> with SingleTickerProviderStat
                   controller: widget.controller,
                   focusNode: _focus,
                   autofocus: widget.autofocus,
-                  onChanged: (t) => widget.onChanged?.call(int.tryParse(t) ?? 0),
+                  onChanged: (t) =>
+                      widget.onChanged?.call(int.tryParse(t) ?? 0),
                   keyboardType: TextInputType.number,
                   inputFormatters: [
                     _replaceOnNextEdit,
@@ -132,7 +137,10 @@ class _ReplaceOnFirstEdit extends TextInputFormatter {
   bool armed = false;
 
   @override
-  TextEditingValue formatEditUpdate(TextEditingValue oldValue, TextEditingValue newValue) {
+  TextEditingValue formatEditUpdate(
+    TextEditingValue oldValue,
+    TextEditingValue newValue,
+  ) {
     if (!armed || oldValue.text == newValue.text) return newValue;
     armed = false;
     final old = oldValue.text, now = newValue.text;
@@ -146,7 +154,10 @@ class _ReplaceOnFirstEdit extends TextInputFormatter {
     } else {
       typed = now;
     }
-    return TextEditingValue(text: typed, selection: TextSelection.collapsed(offset: typed.length));
+    return TextEditingValue(
+      text: typed,
+      selection: TextSelection.collapsed(offset: typed.length),
+    );
   }
 }
 

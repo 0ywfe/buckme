@@ -16,9 +16,9 @@ abstract final class BrandAssets {
   static const patternMarkPx = 30.0;
 
   static Future<void> precache(BuildContext context) => Future.wait([
-        for (final path in [mark, wordmark, patternTile, splashBackground])
-          precacheImage(AssetImage(path), context),
-      ]);
+    for (final path in [mark, wordmark, patternTile, splashBackground])
+      precacheImage(AssetImage(path), context),
+  ]);
 }
 
 /// The "b" mark at any height, in any colour.

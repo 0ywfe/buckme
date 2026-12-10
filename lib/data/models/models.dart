@@ -21,7 +21,8 @@ enum AccountTier {
   const AccountTier(this.label);
   final String label;
 
-  AccountTier get next => AccountTier.values[(index + 1) % AccountTier.values.length];
+  AccountTier get next =>
+      AccountTier.values[(index + 1) % AccountTier.values.length];
 }
 
 class CurrentAccount {
@@ -37,8 +38,12 @@ class CurrentAccount {
   final int limit;
   final AccountTier tier;
 
-  CurrentAccount copyWith({int? balance}) =>
-      CurrentAccount(id: id, balance: balance ?? this.balance, limit: limit, tier: tier);
+  CurrentAccount copyWith({int? balance}) => CurrentAccount(
+    id: id,
+    balance: balance ?? this.balance,
+    limit: limit,
+    tier: tier,
+  );
 }
 
 /// A Premium perk: a partner brand and its discount.
@@ -50,7 +55,11 @@ class Perk {
 }
 
 class SavingsLevel {
-  const SavingsLevel({required this.name, required this.threshold, required this.unlocked});
+  const SavingsLevel({
+    required this.name,
+    required this.threshold,
+    required this.unlocked,
+  });
 
   final String name;
   final int threshold;
@@ -70,7 +79,8 @@ class FamilySavingsAccount {
   final int goal;
   final List<SavingsLevel> levels;
 
-  double get progress => goal == 0 ? 0 : (balance / goal).clamp(0, 1).toDouble();
+  double get progress =>
+      goal == 0 ? 0 : (balance / goal).clamp(0, 1).toDouble();
   bool get goalReached => balance >= goal;
 
   /// The last unlocked level (shown in the pill, e.g. "Bucko di un quattrino").
@@ -79,7 +89,8 @@ class FamilySavingsAccount {
 
   int get missingToGoal => goalReached ? 0 : goal - balance;
 
-  FamilySavingsAccount copyWith({int? balance, int? goal}) => FamilySavingsAccount(
+  FamilySavingsAccount copyWith({int? balance, int? goal}) =>
+      FamilySavingsAccount(
         id: id,
         balance: balance ?? this.balance,
         goal: goal ?? this.goal,
@@ -89,7 +100,12 @@ class FamilySavingsAccount {
 
 /// Someone the user can pay ("Paga qualcuno").
 class Contact {
-  const Contact({required this.id, required this.name, required this.handle, this.member});
+  const Contact({
+    required this.id,
+    required this.name,
+    required this.handle,
+    this.member,
+  });
 
   final String id;
   final String name;

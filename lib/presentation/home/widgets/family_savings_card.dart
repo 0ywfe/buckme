@@ -7,6 +7,7 @@ import '../../../core/theme/app_typography.dart';
 import '../../../core/utils/money_format.dart';
 import '../../../data/models/models.dart';
 import '../../../shared/painters/line_icons.dart';
+import '../../../shared/painters/stash_painter.dart';
 import '../../../shared/widgets/buttons.dart';
 import '../../../shared/widgets/pressable.dart';
 import '../../../shared/widgets/surfaces.dart';
@@ -18,8 +19,10 @@ class FamilySavingsCard extends StatelessWidget {
     required this.account,
     required this.playToken,
     required this.onTap,
+    this.premium = false,
   });
 
+  final bool premium;
   final FamilySavingsAccount? account;
   final int playToken;
   final VoidCallback onTap;
@@ -39,20 +42,29 @@ class FamilySavingsCard extends StatelessWidget {
               child: AspectRatio(
                 aspectRatio: 1 / 0.53,
                 child: ColoredBox(
-                  color: AppColors.illustrationGray,
-                  child: LayoutBuilder(
-                    builder: (context, c) => MascotScene(
-                      mascotHeight: c.maxHeight * 0.6,
-                      groundFraction: 0.85,
-                      playToken: playToken,
-                      delay: const Duration(milliseconds: 250),
+                  color: premium
+                      ? StashPainter.background
+                      : AppColors.illustrationGray,
+                  child: CustomPaint(
+                    painter: premium ? const StashPainter() : null,
+                    child: LayoutBuilder(
+                      builder: (context, c) => MascotScene(
+                        mascotHeight: c.maxHeight * 0.6,
+                        groundFraction: 0.85,
+                        playToken: playToken,
+                        delay: const Duration(milliseconds: 250),
+                        crowned: premium,
+                      ),
                     ),
                   ),
                 ),
               ),
             ),
             const SizedBox(height: 12),
-            Text(a == null ? '' : MoneyFormat.amount(a.balance), style: AppTypography.amount),
+            Text(
+              a == null ? '' : MoneyFormat.amount(a.balance),
+              style: AppTypography.amount,
+            ),
             const SizedBox(height: 8),
             FractionallySizedBox(
               widthFactor: 0.7,
@@ -60,7 +72,11 @@ class FamilySavingsCard extends StatelessWidget {
             ),
             const SizedBox(height: 9),
             Text(
-              a == null ? '' : 'Goal ${MoneyFormat.amount(a.goal)}',
+              a == null
+                  ? ''
+                  : a.goalReached
+                  ? 'Goal ${MoneyFormat.compact(a.goal)}'
+                  : '${MoneyFormat.amount(a.missingToGoal)} to next goal',
               style: AppTypography.bodySecondary,
             ),
             const SizedBox(height: 8),

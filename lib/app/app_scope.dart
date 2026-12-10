@@ -10,8 +10,12 @@ import '../state/accounts_controller.dart';
 /// implementations here and nothing else changes.
 class AppDependencies {
   AppDependencies({BankingDataSource? banking, ContentDataSource? content})
-      : accountRepository = DefaultAccountRepository(banking ?? MockBankingDataSource()),
-        contentRepository = DefaultContentRepository(content ?? MockContentDataSource()) {
+    : accountRepository = DefaultAccountRepository(
+        banking ?? MockBankingDataSource(),
+      ),
+      contentRepository = DefaultContentRepository(
+        content ?? MockContentDataSource(),
+      ) {
     accounts = AccountsController(accountRepository);
     this.content = ContentController(contentRepository);
   }
@@ -42,5 +46,6 @@ class AppScope extends InheritedWidget {
   }
 
   @override
-  bool updateShouldNotify(AppScope oldWidget) => dependencies != oldWidget.dependencies;
+  bool updateShouldNotify(AppScope oldWidget) =>
+      dependencies != oldWidget.dependencies;
 }

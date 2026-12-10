@@ -9,6 +9,7 @@ import '../../presentation/family_account/family_account_screen.dart';
 import '../../presentation/home/home_screen.dart';
 import '../../presentation/pay/pay_amount_screen.dart';
 import '../../presentation/pay/pay_screen.dart';
+import '../../presentation/perks/perks_screen.dart';
 import '../../presentation/splash/splash_screen.dart';
 import '../../presentation/transactions/transactions_screen.dart';
 import '../../presentation/transfer/transfer_amount_screen.dart';
@@ -25,10 +26,12 @@ abstract final class AppRoutes {
   static const video = '/video';
   static const pay = '/pay';
   static const payAmount = '/pay/amount'; // argument: Contact
+  static const perks = '/perks';
 }
 
 /// Lets screens know when they become visible again (Home replays the mascot).
-final RouteObserver<ModalRoute<void>> appRouteObserver = RouteObserver<ModalRoute<void>>();
+final RouteObserver<ModalRoute<void>> appRouteObserver =
+    RouteObserver<ModalRoute<void>>();
 
 abstract final class AppRouter {
   static Route<dynamic> onGenerateRoute(RouteSettings settings) {
@@ -39,11 +42,17 @@ abstract final class AppRouter {
       AppRoutes.familyAccount => _push(settings, const FamilyAccountScreen()),
       AppRoutes.transactions => _push(settings, const TransactionsScreen()),
       AppRoutes.transfer => _push(settings, const TransferAmountScreen()),
-      AppRoutes.faq => _push(settings, FaqScreen(item: settings.arguments! as FaqItem)),
+      AppRoutes.faq => _push(
+        settings,
+        FaqScreen(item: settings.arguments! as FaqItem),
+      ),
       AppRoutes.video => _push(settings, const VideoScreen()),
       AppRoutes.pay => _push(settings, const PayScreen()),
-      AppRoutes.payAmount =>
-        _push(settings, PayAmountScreen(contact: settings.arguments! as Contact)),
+      AppRoutes.perks => _push(settings, const PerksScreen()),
+      AppRoutes.payAmount => _push(
+        settings,
+        PayAmountScreen(contact: settings.arguments! as Contact),
+      ),
       _ => _push(settings, const HomeScreen()),
     };
   }
@@ -53,16 +62,19 @@ abstract final class AppRouter {
   static Route<T> _push<T>(RouteSettings settings, Widget page) =>
       CupertinoPageRoute<T>(settings: settings, builder: (_) => page);
 
-  static Route<T> _fade<T>(RouteSettings settings, Widget page, {int duration = 300}) =>
-      PageRouteBuilder<T>(
-        settings: settings,
-        transitionDuration: Duration(milliseconds: duration),
-        pageBuilder: (_, _, _) => page,
-        transitionsBuilder: (_, animation, _, child) => FadeTransition(
-          opacity: CurvedAnimation(parent: animation, curve: Curves.easeOut),
-          child: child,
-        ),
-      );
+  static Route<T> _fade<T>(
+    RouteSettings settings,
+    Widget page, {
+    int duration = 300,
+  }) => PageRouteBuilder<T>(
+    settings: settings,
+    transitionDuration: Duration(milliseconds: duration),
+    pageBuilder: (_, _, _) => page,
+    transitionsBuilder: (_, animation, _, child) => FadeTransition(
+      opacity: CurvedAnimation(parent: animation, curve: Curves.easeOut),
+      child: child,
+    ),
+  );
 }
 
 /// For actions whose destination is not shown in the assets (docs/02 §A).
@@ -73,10 +85,12 @@ abstract final class UndefinedFlow {
     if (!kDebugMode) return;
     ScaffoldMessenger.maybeOf(context)
       ?..hideCurrentSnackBar()
-      ..showSnackBar(SnackBar(
-        content: Text('"$action": screen not in the reference photos'),
-        duration: const Duration(seconds: 2),
-        behavior: SnackBarBehavior.floating,
-      ));
+      ..showSnackBar(
+        SnackBar(
+          content: Text('"$action": screen not in the reference photos'),
+          duration: const Duration(seconds: 2),
+          behavior: SnackBarBehavior.floating,
+        ),
+      );
   }
 }

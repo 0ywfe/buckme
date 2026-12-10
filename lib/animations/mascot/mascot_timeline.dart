@@ -40,7 +40,8 @@ abstract final class MascotTimeline {
   static const double idlePeriod = 3.6;
 
   /// Position inside the idle loop, or null during the intro.
-  static double? idlePhase(double t) => t <= end ? null : (t - end) % idlePeriod;
+  static double? idlePhase(double t) =>
+      t <= end ? null : (t - end) % idlePeriod;
 
   /// 0 → 1 → 0 lean toward the coin (right side), held in the middle.
   static double idleLean(double t) {
@@ -78,7 +79,8 @@ abstract final class MascotTimeline {
   }
 
   /// Tilt while falling (7648, 7649), in radians.
-  static double bodyRotation(double t) => t >= impact ? 0 : 0.14 * fallHeight(t);
+  static double bodyRotation(double t) =>
+      t >= impact ? 0 : 0.14 * fallHeight(t);
 
   /// Horizontal / vertical scale of the body (squash & stretch).
   static Offset bodyScale(double t) {
@@ -111,14 +113,16 @@ abstract final class MascotTimeline {
     final u = idlePhase(t);
     if (u != null) {
       // Blink: 0.5 → shut → 0.5 in 180 ms.
-      if (u >= 0.5 && u < 0.68) return 0.5 + 0.5 * math.sin(math.pi * _norm(u, 0.5, 0.68));
+      if (u >= 0.5 && u < 0.68)
+        return 0.5 + 0.5 * math.sin(math.pi * _norm(u, 0.5, 0.68));
       return 0.5;
     }
     if (t < impact) return 0.3; // falling: open, already gloomy (7648)
     if (t < 0.56) return 1; // shut / wincing (7650 – 7651)
     if (t < 0.62) return _lerp(1, 0.45, _easeOut(_norm(t, 0.56, 0.62)));
     if (t < 1.1) return 0.45; // annoyed (7652 – 7657)
-    if (t < 1.18) return _lerp(0.45, 0.78, _smooth(_norm(t, 1.1, 1.18))); // squint
+    if (t < 1.18)
+      return _lerp(0.45, 0.78, _smooth(_norm(t, 1.1, 1.18))); // squint
     if (t < 1.3) return 0.78; // 7658 / 7777
     if (t < 1.45) return _lerp(0.78, 0.5, _smooth(_norm(t, 1.3, 1.45)));
     return 0.5;
@@ -163,7 +167,8 @@ abstract final class MascotTimeline {
     var k = (t - a.$1) / (b.$1 - a.$1);
     // The first drop accelerates (gravity); the rest follows a smooth spline.
     if (i == 0 || i == 1) k = k * k;
-    final p0 = keys[math.max(i - 1, 0)], p3 = keys[math.min(i + 2, keys.length - 1)];
+    final p0 = keys[math.max(i - 1, 0)],
+        p3 = keys[math.min(i + 2, keys.length - 1)];
     return Offset(
       _catmullRom(p0.$2, a.$2, b.$2, p3.$2, k),
       math.min(_catmullRom(p0.$3, a.$3, b.$3, p3.$3, k), _groundY),
@@ -180,7 +185,11 @@ abstract final class MascotTimeline {
   /// In-plane rotation (tumbling while airborne).
   static double coinRotation(double t) {
     if (t < 1.64) return 0.45 * math.sin(7 * (t - coinAppear));
-    return _lerp(0.45 * math.sin(7 * (1.64 - coinAppear)), 0, _smooth(_norm(t, 1.64, 1.9)));
+    return _lerp(
+      0.45 * math.sin(7 * (1.64 - coinAppear)),
+      0,
+      _smooth(_norm(t, 1.64, 1.9)),
+    );
   }
 
   /// Vertical squash of the coin once it lies on the ground (7664, 7838).
@@ -188,7 +197,13 @@ abstract final class MascotTimeline {
 
   // ---- helpers ------------------------------------------------------------
 
-  static double _catmullRom(double p0, double p1, double p2, double p3, double k) {
+  static double _catmullRom(
+    double p0,
+    double p1,
+    double p2,
+    double p3,
+    double k,
+  ) {
     final k2 = k * k, k3 = k2 * k;
     return 0.5 *
         ((2 * p1) +
@@ -197,7 +212,8 @@ abstract final class MascotTimeline {
             (-p0 + 3 * p1 - 3 * p2 + p3) * k3);
   }
 
-  static double _norm(double t, double a, double b) => ((t - a) / (b - a)).clamp(0.0, 1.0);
+  static double _norm(double t, double a, double b) =>
+      ((t - a) / (b - a)).clamp(0.0, 1.0);
   static double _lerp(double a, double b, double k) => a + (b - a) * k;
   static double _smooth(double k) => k * k * (3 - 2 * k);
   static double _easeOut(double k) => 1 - math.pow(1 - k, 3).toDouble();

@@ -7,7 +7,11 @@ import '../../data/models/models.dart';
 /// Circular member avatar. Uses the memoji PNG when present in
 /// `assets/images/avatars/`, otherwise a neutral painted placeholder.
 class MemberAvatar extends StatelessWidget {
-  const MemberAvatar({super.key, required this.member, this.size = AppDimens.avatarSize});
+  const MemberAvatar({
+    super.key,
+    required this.member,
+    this.size = AppDimens.avatarSize,
+  });
 
   final FamilyMember member;
   final double size;
@@ -25,13 +29,20 @@ class MemberAvatar extends StatelessWidget {
   Color get _background {
     if (member.id == 'lucia') return AppColors.avatarLucia;
     if (member.id == 'jason') return AppColors.avatarJason;
-    return _palette[member.id.codeUnits.fold(7, (a, b) => (a * 31 + b) & 0x7fffffff) % _palette.length];
+    return _palette[member.id.codeUnits.fold(
+          7,
+          (a, b) => (a * 31 + b) & 0x7fffffff,
+        ) %
+        _palette.length];
   }
 
   @override
   Widget build(BuildContext context) {
     final placeholder = _isFamily
-        ? CustomPaint(painter: _SilhouettePainter(_background), size: Size.square(size))
+        ? CustomPaint(
+            painter: _SilhouettePainter(_background),
+            size: Size.square(size),
+          )
         : Center(
             child: Text(
               member.name.isEmpty ? '?' : member.name[0].toUpperCase(),
@@ -64,7 +75,11 @@ class MemberAvatar extends StatelessWidget {
 }
 
 class AvatarStack extends StatelessWidget {
-  const AvatarStack({super.key, required this.members, this.size = AppDimens.avatarSize});
+  const AvatarStack({
+    super.key,
+    required this.members,
+    this.size = AppDimens.avatarSize,
+  });
 
   final List<FamilyMember> members;
   final double size;
@@ -79,7 +94,10 @@ class AvatarStack extends StatelessWidget {
       child: Stack(
         children: [
           for (var i = 0; i < members.length; i++)
-            Positioned(left: step * i, child: MemberAvatar(member: members[i], size: size)),
+            Positioned(
+              left: step * i,
+              child: MemberAvatar(member: members[i], size: size),
+            ),
         ],
       ),
     );
@@ -96,7 +114,14 @@ class _SilhouettePainter extends CustomPainter {
     final w = size.width;
     final paint = Paint()..color = Color.lerp(background, Colors.white, 0.55)!;
     canvas.drawCircle(Offset(w * 0.5, w * 0.4), w * 0.19, paint);
-    canvas.drawOval(Rect.fromCenter(center: Offset(w * 0.5, w * 0.98), width: w * 0.72, height: w * 0.62), paint);
+    canvas.drawOval(
+      Rect.fromCenter(
+        center: Offset(w * 0.5, w * 0.98),
+        width: w * 0.72,
+        height: w * 0.62,
+      ),
+      paint,
+    );
   }
 
   @override

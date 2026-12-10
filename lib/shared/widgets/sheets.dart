@@ -6,7 +6,10 @@ import 'buttons.dart';
 
 /// Opens [child] as a bottom sheet with the app's sheet style (white, rounded,
 /// grab handle) that follows the keyboard.
-Future<T?> showAppSheet<T>(BuildContext context, {required WidgetBuilder builder}) {
+Future<T?> showAppSheet<T>(
+  BuildContext context, {
+  required WidgetBuilder builder,
+}) {
   return showModalBottomSheet<T>(
     context: context,
     isScrollControlled: true,
@@ -26,8 +29,14 @@ class SuccessSheet extends StatelessWidget {
   final String title;
   final String message;
 
-  static Future<void> show(BuildContext context, {required String title, required String message}) =>
-      showAppSheet<void>(context, builder: (_) => SuccessSheet(title: title, message: message));
+  static Future<void> show(
+    BuildContext context, {
+    required String title,
+    required String message,
+  }) => showAppSheet<void>(
+    context,
+    builder: (_) => SuccessSheet(title: title, message: message),
+  );
 
   @override
   Widget build(BuildContext context) {
@@ -39,20 +48,39 @@ class SuccessSheet extends StatelessWidget {
             tween: Tween(begin: 0, end: 1),
             duration: const Duration(milliseconds: 650),
             curve: Curves.elasticOut,
-            builder: (context, v, child) => Transform.scale(scale: v, child: child),
+            builder: (context, v, child) =>
+                Transform.scale(scale: v, child: child),
             child: Container(
               width: 64,
               height: 64,
-              decoration: const BoxDecoration(shape: BoxShape.circle, color: AppColors.primary),
-              child: const Icon(Icons.check_rounded, color: Colors.white, size: 38),
+              decoration: const BoxDecoration(
+                shape: BoxShape.circle,
+                color: AppColors.primary,
+              ),
+              child: const Icon(
+                Icons.check_rounded,
+                color: Colors.white,
+                size: 38,
+              ),
             ),
           ),
         ),
         const SizedBox(height: 8),
-        Text(title, textAlign: TextAlign.center, style: AppTypography.cardTitle),
-        Text(message, textAlign: TextAlign.center, style: AppTypography.bodySecondary),
+        Text(
+          title,
+          textAlign: TextAlign.center,
+          style: AppTypography.cardTitle,
+        ),
+        Text(
+          message,
+          textAlign: TextAlign.center,
+          style: AppTypography.bodySecondary,
+        ),
         const SizedBox(height: 12),
-        AppButton.primary(label: 'OK', onTap: () => Navigator.of(context).pop()),
+        AppButton.primary(
+          label: 'OK',
+          onTap: () => Navigator.of(context).pop(),
+        ),
       ],
     );
   }

@@ -38,12 +38,16 @@ class TransactionsScreen extends StatelessWidget {
                         24 + MediaQuery.paddingOf(context).bottom,
                       ),
                       itemCount: items.length + 1,
-                      separatorBuilder: (_, i) => SizedBox(height: i == 0 ? 10 : 12),
+                      separatorBuilder: (_, i) =>
+                          SizedBox(height: i == 0 ? 10 : 12),
                       itemBuilder: (context, i) {
                         if (i == 0) {
                           return Padding(
                             padding: const EdgeInsets.only(left: 2),
-                            child: Text('All', style: AppTypography.bodySecondary),
+                            child: Text(
+                              'All',
+                              style: AppTypography.bodySecondary,
+                            ),
                           );
                         }
                         return _TransactionCard(transaction: items[i - 1]);
@@ -86,11 +90,19 @@ class _TransactionCard extends StatelessWidget {
               ],
             ),
             const SizedBox(height: 9),
-            const Divider(height: 1, thickness: 1, color: AppColors.cardDivider),
+            const Divider(
+              height: 1,
+              thickness: 1,
+              color: AppColors.cardDivider,
+            ),
             const SizedBox(height: 12),
             Text(
               MoneyFormat.amount(transaction.amount, signed: true),
-              style: AppTypography.transactionAmount,
+              style: transaction.amount < 0
+                  ? AppTypography.transactionAmount.copyWith(
+                      color: AppColors.textPrimary,
+                    )
+                  : AppTypography.transactionAmount,
             ),
           ],
         ),

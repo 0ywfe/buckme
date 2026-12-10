@@ -15,35 +15,43 @@ class MascotScene extends StatefulWidget {
     this.playToken = 0,
     this.groundFraction = 0.84,
     this.delay = Duration.zero,
+    this.crowned = false,
   });
 
   final double mascotHeight;
   final int playToken;
   final double groundFraction;
   final Duration delay;
+  final bool crowned;
 
   @override
   State<MascotScene> createState() => _MascotSceneState();
 }
 
-class _MascotSceneState extends State<MascotScene> with TickerProviderStateMixin {
+class _MascotSceneState extends State<MascotScene>
+    with TickerProviderStateMixin {
   /// The 2 s intro (drop + coin), then [_idle] loops forever (B5).
-  late final AnimationController _intro =
-      AnimationController(vsync: this, duration: MascotTimeline.duration)
-        ..addStatusListener(_onIntroStatus);
+  late final AnimationController _intro = AnimationController(
+    vsync: this,
+    duration: MascotTimeline.duration,
+  )..addStatusListener(_onIntroStatus);
   late final AnimationController _idle = AnimationController(
     vsync: this,
-    duration: Duration(milliseconds: (MascotTimeline.idlePeriod * 1000).round()),
+    duration: Duration(
+      milliseconds: (MascotTimeline.idlePeriod * 1000).round(),
+    ),
   );
   late final _TimeListenable _time = _TimeListenable(_intro, _idle);
   int _run = 0;
 
-  bool get _reduceMotion => MediaQuery.maybeDisableAnimationsOf(context) ?? false;
+  bool get _reduceMotion =>
+      MediaQuery.maybeDisableAnimationsOf(context) ?? false;
 
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
-    if (_intro.status == AnimationStatus.dismissed && !_intro.isAnimating) _play();
+    if (_intro.status == AnimationStatus.dismissed && !_intro.isAnimating)
+      _play();
   }
 
   @override
@@ -89,6 +97,7 @@ class _MascotSceneState extends State<MascotScene> with TickerProviderStateMixin
           time: _time,
           mascotHeight: widget.mascotHeight,
           groundFraction: widget.groundFraction,
+          crowned: widget.crowned,
         ),
         size: Size.infinite,
       ),

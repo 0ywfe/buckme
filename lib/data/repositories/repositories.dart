@@ -30,7 +30,8 @@ class DefaultAccountRepository implements AccountRepository {
   Future<CurrentAccount> getCurrentAccount() => _source.fetchCurrentAccount();
 
   @override
-  Future<FamilySavingsAccount> getFamilyAccount() => _source.fetchFamilyAccount();
+  Future<FamilySavingsAccount> getFamilyAccount() =>
+      _source.fetchFamilyAccount();
 
   @override
   Future<List<FamilyMember>> getMembers() => _source.fetchMembers();
@@ -46,7 +47,8 @@ class DefaultAccountRepository implements AccountRepository {
   Future<List<Contact>> getContacts() => _source.fetchContacts();
 
   @override
-  Future<void> payContact(String contactId, int amount) => _source.payContact(contactId, amount);
+  Future<void> payContact(String contactId, int amount) =>
+      _source.payContact(contactId, amount);
 
   @override
   Future<void> updateFamilyGoal(int goal) => _source.updateFamilyGoal(goal);

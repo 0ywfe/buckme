@@ -26,7 +26,8 @@ class PayScreen extends StatefulWidget {
 class _PayScreenState extends State<PayScreen> {
   String _query = '';
 
-  void _open(Contact c) => Navigator.of(context).pushNamed(AppRoutes.payAmount, arguments: c);
+  void _open(Contact c) =>
+      Navigator.of(context).pushNamed(AppRoutes.payAmount, arguments: c);
 
   @override
   Widget build(BuildContext context) {
@@ -49,9 +50,12 @@ class _PayScreenState extends State<PayScreen> {
                   final filtered = q.isEmpty
                       ? all
                       : all
-                          .where((c) =>
-                              c.name.toLowerCase().contains(q) || c.handle.toLowerCase().contains(q))
-                          .toList();
+                            .where(
+                              (c) =>
+                                  c.name.toLowerCase().contains(q) ||
+                                  c.handle.toLowerCase().contains(q),
+                            )
+                            .toList();
                   return ListView(
                     padding: EdgeInsets.fromLTRB(
                       AppDimens.screenPadding,
@@ -66,7 +70,10 @@ class _PayScreenState extends State<PayScreen> {
                           children: [
                             const _SuggestedIcon(size: 26),
                             const SizedBox(width: 10),
-                            Text('Suggested', style: AppTypography.body.copyWith(fontSize: 18)),
+                            Text(
+                              'Suggested',
+                              style: AppTypography.body.copyWith(fontSize: 18),
+                            ),
                           ],
                         ),
                       ),
@@ -77,15 +84,22 @@ class _PayScreenState extends State<PayScreen> {
                           scrollDirection: Axis.horizontal,
                           itemCount: suggested.length,
                           separatorBuilder: (_, _) => const SizedBox(width: 10),
-                          itemBuilder: (context, i) =>
-                              _SuggestedTile(contact: suggested[i], onTap: () => _open(suggested[i])),
+                          itemBuilder: (context, i) => _SuggestedTile(
+                            contact: suggested[i],
+                            onTap: () => _open(suggested[i]),
+                          ),
                         ),
                       ),
                       const SizedBox(height: 18),
-                      _SearchField(onChanged: (v) => setState(() => _query = v)),
+                      _SearchField(
+                        onChanged: (v) => setState(() => _query = v),
+                      ),
                       Padding(
                         padding: const EdgeInsets.fromLTRB(4, 18, 4, 10),
-                        child: Text('All Contacts', style: AppTypography.sectionLabel),
+                        child: Text(
+                          'All Contacts',
+                          style: AppTypography.sectionLabel,
+                        ),
                       ),
                       for (final c in filtered) ...[
                         _ContactRow(contact: c, onTap: () => _open(c)),
@@ -127,14 +141,20 @@ class _SuggestedTile extends StatelessWidget {
       semanticLabel: 'Paga ${contact.name}',
       child: Container(
         width: 78,
-        decoration: const BoxDecoration(color: AppColors.surfaceTranslucent, borderRadius: radius),
+        decoration: const BoxDecoration(
+          color: AppColors.surfaceTranslucent,
+          borderRadius: radius,
+        ),
         padding: const EdgeInsets.symmetric(vertical: 10),
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
             MemberAvatar(member: contact.asMember, size: 46),
             const SizedBox(height: 8),
-            Text(contact.name, style: AppTypography.body.copyWith(fontSize: 14)),
+            Text(
+              contact.name,
+              style: AppTypography.body.copyWith(fontSize: 14),
+            ),
           ],
         ),
       ),
@@ -158,7 +178,10 @@ class _ContactRow extends StatelessWidget {
       semanticLabel: 'Paga ${contact.name}',
       child: Container(
         padding: const EdgeInsets.fromLTRB(12, 10, 8, 10),
-        decoration: const BoxDecoration(color: AppColors.surfaceTranslucent, borderRadius: _radius),
+        decoration: const BoxDecoration(
+          color: AppColors.surfaceTranslucent,
+          borderRadius: _radius,
+        ),
         child: Row(
           children: [
             MemberAvatar(member: contact.asMember, size: 38),
@@ -169,7 +192,10 @@ class _ContactRow extends StatelessWidget {
                 children: [
                   Text(contact.name, style: AppTypography.bodyStrong),
                   const SizedBox(height: 2),
-                  Text(contact.handle, style: AppTypography.bodySecondary.copyWith(fontSize: 14)),
+                  Text(
+                    contact.handle,
+                    style: AppTypography.bodySecondary.copyWith(fontSize: 14),
+                  ),
                 ],
               ),
             ),
@@ -179,14 +205,23 @@ class _ContactRow extends StatelessWidget {
                 margin: const EdgeInsets.only(right: 4),
                 decoration: BoxDecoration(
                   borderRadius: BorderRadius.circular(AppDimens.radiusPill),
-                  border: Border.all(color: AppColors.primary.withValues(alpha: 0.5)),
+                  border: Border.all(
+                    color: AppColors.primary.withValues(alpha: 0.5),
+                  ),
                 ),
                 child: Text(
                   'Family',
-                  style: AppTypography.bodySecondary.copyWith(fontSize: 12, color: AppColors.primary),
+                  style: AppTypography.bodySecondary.copyWith(
+                    fontSize: 12,
+                    color: AppColors.primary,
+                  ),
                 ),
               ),
-            const Icon(Icons.chevron_right_rounded, size: 28, color: AppColors.textSecondary),
+            const Icon(
+              Icons.chevron_right_rounded,
+              size: 28,
+              color: AppColors.textSecondary,
+            ),
           ],
         ),
       ),
@@ -208,7 +243,10 @@ class _SearchField extends StatelessWidget {
       decoration: InputDecoration(
         hintText: 'Search name or @username',
         hintStyle: AppTypography.bodySecondary,
-        prefixIcon: const Icon(Icons.search_rounded, color: AppColors.textSecondary),
+        prefixIcon: const Icon(
+          Icons.search_rounded,
+          color: AppColors.textSecondary,
+        ),
         filled: true,
         fillColor: AppColors.surfaceTranslucent,
         contentPadding: const EdgeInsets.symmetric(vertical: 12),
@@ -250,7 +288,12 @@ class _SuggestedIconPainter extends CustomPainter {
       r,
       Paint()
         ..shader = const SweepGradient(
-          colors: [Color(0xFF3D8BF2), Color(0xFF7B4DE8), Color(0xFFE158B0), Color(0xFF3D8BF2)],
+          colors: [
+            Color(0xFF3D8BF2),
+            Color(0xFF7B4DE8),
+            Color(0xFFE158B0),
+            Color(0xFF3D8BF2),
+          ],
         ).createShader(Rect.fromCircle(center: c, radius: r)),
     );
     final petal = Paint()

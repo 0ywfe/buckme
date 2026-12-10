@@ -4,6 +4,7 @@ import '../../app/app_scope.dart';
 import '../../core/routing/app_router.dart';
 import '../../core/theme/app_dimens.dart';
 import '../../core/utils/money_format.dart';
+import '../../data/models/models.dart';
 import '../../shared/widgets/balance_card.dart';
 import '../../shared/widgets/bars.dart';
 import '../../shared/widgets/buttons.dart';
@@ -26,14 +27,23 @@ class CurrentAccountScreen extends StatelessWidget {
                 children: [
                   Padding(
                     padding: const EdgeInsets.fromLTRB(
-                        AppDimens.screenPadding, 14, AppDimens.screenPadding, 0),
+                      AppDimens.screenPadding,
+                      14,
+                      AppDimens.screenPadding,
+                      0,
+                    ),
                     child: ListenableBuilder(
                       listenable: accounts,
                       builder: (context, _) {
                         final c = accounts.current;
                         return BalanceCard(
-                          amount: c == null ? '' : MoneyFormat.amount(c.balance),
-                          pillLabel: c == null ? '' : 'Limit ${MoneyFormat.amount(c.limit)}',
+                          amount: c == null
+                              ? ''
+                              : MoneyFormat.amount(c.balance),
+                          pillLabel: c == null
+                              ? ''
+                              : 'Limit ${MoneyFormat.compact(c.limit)}',
+                          premium: c?.tier == AccountTier.premium,
                         );
                       },
                     ),
@@ -44,15 +54,20 @@ class CurrentAccountScreen extends StatelessWidget {
                       children: [
                         AppButton.primary(
                           label: 'Pay Someone',
-                          onTap: () => Navigator.of(context).pushNamed(AppRoutes.pay),
+                          onTap: () =>
+                              Navigator.of(context).pushNamed(AppRoutes.pay),
                         ),
                         AppButton(
                           label: 'Buck Yourself',
-                          onTap: () => Navigator.of(context).pushNamed(AppRoutes.transfer),
+                          onTap: () =>
+                              Navigator.of(context)
+                                  .pushNamed(AppRoutes.transfer),
                         ),
                         AppButton(
                           label: 'View Transactions',
-                          onTap: () => Navigator.of(context).pushNamed(AppRoutes.transactions),
+                          onTap: () =>
+                              Navigator.of(context)
+                                  .pushNamed(AppRoutes.transactions),
                         ),
                       ],
                     ),

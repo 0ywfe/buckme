@@ -76,7 +76,9 @@ class _GoalEditorSheetState extends State<GoalEditorSheet> {
           child: Row(
             children: [
               Icon(
-                reached ? Icons.check_circle_rounded : Icons.radio_button_unchecked_rounded,
+                reached
+                    ? Icons.check_circle_rounded
+                    : Icons.radio_button_unchecked_rounded,
                 size: 20,
                 color: AppColors.primary,
               ),
@@ -93,7 +95,11 @@ class _GoalEditorSheetState extends State<GoalEditorSheet> {
           ),
         ),
         const SizedBox(height: 6),
-        AppButton.primary(label: 'Save Goal', loading: _saving, onTap: goal > 0 ? _save : null),
+        AppButton.primary(
+          label: 'Save Goal',
+          loading: _saving,
+          onTap: goal > 0 ? _save : null,
+        ),
         AppButton(label: 'Cancel', onTap: () => Navigator.of(context).pop()),
       ],
     );

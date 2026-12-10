@@ -31,8 +31,11 @@ class MockBankingDataSource implements BankingDataSource {
   }
 
   @override
-  Future<List<Perk>> fetchPerks() =>
-      _delay(_current.tier == AccountTier.premium ? MockData.premiumPerks : const <Perk>[]);
+  Future<List<Perk>> fetchPerks() => _delay(
+    _current.tier == AccountTier.premium
+        ? MockData.premiumPerks
+        : const <Perk>[],
+  );
 
   Future<T> _delay<T>(T value) => Future.delayed(latency, () => value);
 

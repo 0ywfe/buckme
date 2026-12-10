@@ -19,7 +19,8 @@ class FamilyAccountScreen extends StatefulWidget {
   State<FamilyAccountScreen> createState() => _FamilyAccountScreenState();
 }
 
-class _FamilyAccountScreenState extends State<FamilyAccountScreen> with RouteAware {
+class _FamilyAccountScreenState extends State<FamilyAccountScreen>
+    with RouteAware {
   int _mascotPlay = 0;
 
   @override
@@ -51,7 +52,10 @@ class _FamilyAccountScreenState extends State<FamilyAccountScreen> with RouteAwa
                 gradient: LinearGradient(
                   begin: Alignment.topCenter,
                   end: Alignment.bottomCenter,
-                  colors: [AppColors.familyBackgroundTop, AppColors.familyBackgroundBottom],
+                  colors: [
+                    AppColors.familyBackgroundTop,
+                    AppColors.familyBackgroundBottom,
+                  ],
                 ),
               ),
               child: Stack(
@@ -86,11 +90,15 @@ class _FamilyAccountScreenState extends State<FamilyAccountScreen> with RouteAwa
                       children: [
                         AppButton.primary(
                           label: 'Buck Yourself',
-                          onTap: () => Navigator.of(context).pushNamed(AppRoutes.transfer),
+                          onTap: () =>
+                              Navigator.of(context)
+                                  .pushNamed(AppRoutes.transfer),
                         ),
                         AppButton(
                           label: 'View Transactions',
-                          onTap: () => Navigator.of(context).pushNamed(AppRoutes.transactions),
+                          onTap: () =>
+                              Navigator.of(context)
+                                  .pushNamed(AppRoutes.transactions),
                         ),
                       ],
                     ),
@@ -121,7 +129,10 @@ class _LevelSummary extends StatelessWidget {
         padding: const EdgeInsets.fromLTRB(16, 18, 16, 20),
         child: Column(
           children: [
-            Text(MoneyFormat.amount(account.balance), style: AppTypography.amount.copyWith(fontSize: 24)),
+            Text(
+              MoneyFormat.amount(account.balance),
+              style: AppTypography.amount.copyWith(fontSize: 24),
+            ),
             const SizedBox(height: 10),
             OutlinePill(
               label: account.currentLevel.name,

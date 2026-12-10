@@ -22,7 +22,11 @@ class AtmCard extends StatelessWidget {
           Row(
             crossAxisAlignment: CrossAxisAlignment.end,
             children: [
-              const LineIcon(LineIconType.atm, size: 58, accent: AppColors.primary),
+              const LineIcon(
+                LineIconType.atm,
+                size: 58,
+                accent: AppColors.primary,
+              ),
               Expanded(
                 child: Align(
                   alignment: Alignment.bottomRight,

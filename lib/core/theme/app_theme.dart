@@ -42,7 +42,9 @@ abstract final class AppTheme {
       scrollbarTheme: ScrollbarThemeData(
         thickness: const WidgetStatePropertyAll(3),
         radius: const Radius.circular(3),
-        thumbColor: WidgetStatePropertyAll(AppColors.outline.withValues(alpha: 0.35)),
+        thumbColor: WidgetStatePropertyAll(
+          AppColors.outline.withValues(alpha: 0.35),
+        ),
       ),
     );
   }

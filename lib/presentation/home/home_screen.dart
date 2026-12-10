@@ -62,10 +62,12 @@ class _HomeScreenState extends State<HomeScreen> with RouteAware {
   Future<void> _openMaps(BuildContext context) async {
     final messenger = ScaffoldMessenger.of(context);
     if (!await MapsService.openAtmSearch()) {
-      messenger.showSnackBar(const SnackBar(
-        behavior: SnackBarBehavior.floating,
-        content: Text('Couldn\'t open Google Maps'),
-      ));
+      messenger.showSnackBar(
+        const SnackBar(
+          behavior: SnackBarBehavior.floating,
+          content: Text('Couldn\'t open Google Maps'),
+        ),
+      );
     }
   }
 
@@ -93,6 +95,13 @@ class _HomeScreenState extends State<HomeScreen> with RouteAware {
               builder: (context, _) => HomeHeader(
                 members: accounts.members,
                 onAvatarsTap: _editGoal,
+                tierLabel: accounts.tier == AccountTier.premium
+                    ? accounts.tier.label
+                    : null,
+                onLogoTap: () async {
+                  await accounts.switchTier();
+                  if (mounted) setState(() => _mascotPlay++);
+                },
               ),
             ),
             Expanded(
@@ -112,26 +121,47 @@ class _HomeScreenState extends State<HomeScreen> with RouteAware {
                         ),
                         children: [
                           BalanceCard(
-                            amount: current == null ? '' : MoneyFormat.amount(current.balance),
+                            amount: current == null
+                                ? ''
+                                : MoneyFormat.amount(current.balance),
                             pillLabel: 'Checking Account',
-                            onTap: () => Navigator.of(context).pushNamed(AppRoutes.currentAccount),
+                            premium: accounts.tier == AccountTier.premium,
+                            onTap: () =>
+                                Navigator.of(context)
+                                    .pushNamed(AppRoutes.currentAccount),
                           ),
                           const SizedBox(height: AppDimens.cardGap),
                           FamilySavingsCard(
                             account: family,
                             playToken: _mascotPlay,
-                            onTap: () => Navigator.of(context).pushNamed(AppRoutes.familyAccount),
+                            premium: accounts.tier == AccountTier.premium,
+                            onTap: () =>
+                                Navigator.of(context)
+                                    .pushNamed(AppRoutes.familyAccount),
                           ),
+                          if (accounts.perks.isNotEmpty) ...[
+                            const SizedBox(height: AppDimens.cardGap),
+                            FaqTile(
+                              label: 'Perks',
+                              onTap: () =>
+                                  Navigator.of(context)
+                                      .pushNamed(AppRoutes.perks),
+                            ),
+                          ],
                           const SizedBox(height: AppDimens.cardGap),
-                          AtmCard(
-                            onSetDestination: () => _openMaps(context),
-                          ),
+                          AtmCard(onSetDestination: () => _openMaps(context)),
                           Padding(
                             padding: const EdgeInsets.fromLTRB(4, 16, 4, 10),
-                            child: Text('FAQs', style: AppTypography.sectionLabel),
+                            child: Text(
+                              'FAQs',
+                              style: AppTypography.sectionLabel,
+                            ),
                           ),
                           for (final item in content.faqs) ...[
-                            FaqTile(label: item.question, onTap: () => _openFaq(item)),
+                            FaqTile(
+                              label: item.question,
+                              onTap: () => _openFaq(item),
+                            ),
                             const SizedBox(height: 8),
                           ],
                         ],

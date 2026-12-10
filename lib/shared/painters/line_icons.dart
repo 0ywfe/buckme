@@ -7,7 +7,13 @@ import '../../core/theme/app_colors.dart';
 enum LineIconType { card, piggy, cash, atm }
 
 class LineIcon extends StatelessWidget {
-  const LineIcon(this.type, {super.key, this.size = 20, this.color = AppColors.textPrimary, this.accent});
+  const LineIcon(
+    this.type, {
+    super.key,
+    this.size = 20,
+    this.color = AppColors.textPrimary,
+    this.accent,
+  });
 
   final LineIconType type;
   final double size;
@@ -49,18 +55,42 @@ class _LineIconPainter extends CustomPainter {
     switch (type) {
       case LineIconType.card:
         final r = RRect.fromRectAndRadius(
-            Rect.fromLTWH(stroke.strokeWidth / 2, stroke.strokeWidth / 2, w - stroke.strokeWidth, h - stroke.strokeWidth),
-            Radius.circular(w * 0.12));
+          Rect.fromLTWH(
+            stroke.strokeWidth / 2,
+            stroke.strokeWidth / 2,
+            w - stroke.strokeWidth,
+            h - stroke.strokeWidth,
+          ),
+          Radius.circular(w * 0.12),
+        );
         canvas.drawRRect(r, stroke);
-        canvas.drawLine(Offset(w * 0.2, h * 0.55), Offset(w * 0.55, h * 0.55), stroke);
-        canvas.drawLine(Offset(w * 0.2, h * 0.72), Offset(w * 0.4, h * 0.72), stroke);
+        canvas.drawLine(
+          Offset(w * 0.2, h * 0.55),
+          Offset(w * 0.55, h * 0.55),
+          stroke,
+        );
+        canvas.drawLine(
+          Offset(w * 0.2, h * 0.72),
+          Offset(w * 0.4, h * 0.72),
+          stroke,
+        );
       case LineIconType.cash:
-        final r = Rect.fromLTWH(stroke.strokeWidth / 2, stroke.strokeWidth / 2, w - stroke.strokeWidth, h - stroke.strokeWidth);
+        final r = Rect.fromLTWH(
+          stroke.strokeWidth / 2,
+          stroke.strokeWidth / 2,
+          w - stroke.strokeWidth,
+          h - stroke.strokeWidth,
+        );
         canvas.drawRect(r, stroke);
         final tp = TextPainter(
           text: TextSpan(
             text: r'$',
-            style: TextStyle(color: color, fontSize: h * 0.72, fontWeight: FontWeight.w700, height: 1),
+            style: TextStyle(
+              color: color,
+              fontSize: h * 0.72,
+              fontWeight: FontWeight.w700,
+              height: 1,
+            ),
           ),
           textDirection: TextDirection.ltr,
         )..layout();
@@ -71,14 +101,42 @@ class _LineIconPainter extends CustomPainter {
           ..addRRect(RRect.fromRectAndRadius(body, Radius.circular(h * 0.33)));
         canvas.drawPath(path, stroke);
         // snout
-        canvas.drawLine(Offset(w * 0.86, h * 0.38), Offset(w * 0.97, h * 0.38), stroke);
-        canvas.drawLine(Offset(w * 0.97, h * 0.38), Offset(w * 0.97, h * 0.58), stroke);
-        canvas.drawLine(Offset(w * 0.97, h * 0.58), Offset(w * 0.86, h * 0.58), stroke);
+        canvas.drawLine(
+          Offset(w * 0.86, h * 0.38),
+          Offset(w * 0.97, h * 0.38),
+          stroke,
+        );
+        canvas.drawLine(
+          Offset(w * 0.97, h * 0.38),
+          Offset(w * 0.97, h * 0.58),
+          stroke,
+        );
+        canvas.drawLine(
+          Offset(w * 0.97, h * 0.58),
+          Offset(w * 0.86, h * 0.58),
+          stroke,
+        );
         // legs + ear + slot
-        canvas.drawLine(Offset(w * 0.28, h * 0.8), Offset(w * 0.28, h * 0.95), stroke);
-        canvas.drawLine(Offset(w * 0.66, h * 0.8), Offset(w * 0.66, h * 0.95), stroke);
-        canvas.drawLine(Offset(w * 0.40, h * 0.30), Offset(w * 0.58, h * 0.30), stroke);
-        canvas.drawLine(Offset(w * 0.02, h * 0.40), Offset(w * 0.12, h * 0.46), stroke);
+        canvas.drawLine(
+          Offset(w * 0.28, h * 0.8),
+          Offset(w * 0.28, h * 0.95),
+          stroke,
+        );
+        canvas.drawLine(
+          Offset(w * 0.66, h * 0.8),
+          Offset(w * 0.66, h * 0.95),
+          stroke,
+        );
+        canvas.drawLine(
+          Offset(w * 0.40, h * 0.30),
+          Offset(w * 0.58, h * 0.30),
+          stroke,
+        );
+        canvas.drawLine(
+          Offset(w * 0.02, h * 0.40),
+          Offset(w * 0.12, h * 0.46),
+          stroke,
+        );
       case LineIconType.atm:
         final accentStroke = Paint()
           ..color = accent
@@ -93,7 +151,11 @@ class _LineIconPainter extends CustomPainter {
           ..lineTo(w * 0.62, h * 0.04)
           ..lineTo(w * 0.62, h * 0.30);
         canvas.drawPath(atm, accentStroke);
-        canvas.drawLine(Offset(w * 0.18, h * 0.18), Offset(w * 0.18, h * 0.70), accentStroke);
+        canvas.drawLine(
+          Offset(w * 0.18, h * 0.18),
+          Offset(w * 0.18, h * 0.70),
+          accentStroke,
+        );
         canvas.drawCircle(Offset(w * 0.47, h * 0.20), w * 0.055, stroke);
         // Hand with index finger pressing.
         final hand = Path()

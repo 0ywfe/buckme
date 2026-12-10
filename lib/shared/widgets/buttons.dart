@@ -29,7 +29,8 @@ class OutlinePill extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final color = borderColor ??
+    final color =
+        borderColor ??
         (onDark ? Colors.white.withValues(alpha: 0.6) : AppColors.outline);
     final radius = BorderRadius.circular(AppDimens.radiusPill);
     final content = Container(
@@ -41,7 +42,9 @@ class OutlinePill extends StatelessWidget {
       ),
       child: Row(
         mainAxisSize: centered ? MainAxisSize.min : MainAxisSize.max,
-        mainAxisAlignment: centered ? MainAxisAlignment.center : MainAxisAlignment.start,
+        mainAxisAlignment: centered
+            ? MainAxisAlignment.center
+            : MainAxisAlignment.start,
         children: [
           if (icon != null) ...[icon!, const SizedBox(width: 8)],
           Flexible(
@@ -80,8 +83,8 @@ class AppButton extends StatelessWidget {
     required this.onTap,
     this.leading,
     this.loading = false,
-  })  : variant = AppButtonVariant.primary,
-        locked = false;
+  }) : variant = AppButtonVariant.primary,
+       locked = false;
 
   final String label;
   final VoidCallback? onTap;
@@ -98,7 +101,9 @@ class AppButton extends StatelessWidget {
   Widget build(BuildContext context) {
     final primary = variant == AppButtonVariant.primary;
     final radius = BorderRadius.circular(AppDimens.radiusButton);
-    final style = primary ? AppTypography.buttonOnPrimary : AppTypography.button;
+    final style = primary
+        ? AppTypography.buttonOnPrimary
+        : AppTypography.button;
     final lead = locked
         ? Icon(Icons.lock_outline_rounded, size: 17, color: style.color)
         : leading;
@@ -124,7 +129,10 @@ class AppButton extends StatelessWidget {
         child: loading
             ? SizedBox.square(
                 dimension: 20,
-                child: CircularProgressIndicator(strokeWidth: 2.2, color: style.color),
+                child: CircularProgressIndicator(
+                  strokeWidth: 2.2,
+                  color: style.color,
+                ),
               )
             : Row(
                 mainAxisSize: MainAxisSize.min,
@@ -151,7 +159,9 @@ class ActionSheet extends StatelessWidget {
     return DecoratedBox(
       decoration: BoxDecoration(
         color: AppColors.sheet,
-        borderRadius: const BorderRadius.vertical(top: Radius.circular(AppDimens.radiusSheet)),
+        borderRadius: const BorderRadius.vertical(
+          top: Radius.circular(AppDimens.radiusSheet),
+        ),
         boxShadow: [
           BoxShadow(
             color: Colors.black.withValues(alpha: 0.04),
@@ -161,7 +171,9 @@ class ActionSheet extends StatelessWidget {
         ],
       ),
       child: Padding(
-        padding: AppDimens.sheetPadding.add(EdgeInsets.only(bottom: bottomInset)),
+        padding: AppDimens.sheetPadding.add(
+          EdgeInsets.only(bottom: bottomInset),
+        ),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,

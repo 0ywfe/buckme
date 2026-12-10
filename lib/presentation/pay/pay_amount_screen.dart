@@ -50,9 +50,9 @@ class _PayAmountScreenState extends State<PayAmountScreen> {
     );
     if (!mounted) return;
     // Back to Conto corrente, whose card already shows the new balance.
-    Navigator.of(context).popUntil(
-      (r) => r.settings.name == AppRoutes.currentAccount || r.isFirst,
-    );
+    Navigator.of(
+      context,
+    ).popUntil((r) => r.settings.name == AppRoutes.currentAccount || r.isFirst);
   }
 
   @override
@@ -70,18 +70,35 @@ class _PayAmountScreenState extends State<PayAmountScreen> {
                 children: [
                   ListView(
                     padding: const EdgeInsets.fromLTRB(
-                        AppDimens.screenPadding, 18, AppDimens.screenPadding, 180),
+                      AppDimens.screenPadding,
+                      18,
+                      AppDimens.screenPadding,
+                      180,
+                    ),
                     children: [
                       Center(child: MemberAvatar(member: c.asMember, size: 72)),
                       const SizedBox(height: 10),
-                      Text(c.name, textAlign: TextAlign.center, style: AppTypography.cardTitle),
-                      Text(c.handle, textAlign: TextAlign.center, style: AppTypography.bodySecondary),
+                      Text(
+                        c.name,
+                        textAlign: TextAlign.center,
+                        style: AppTypography.cardTitle,
+                      ),
+                      Text(
+                        c.handle,
+                        textAlign: TextAlign.center,
+                        style: AppTypography.bodySecondary,
+                      ),
                       const SizedBox(height: 16),
-                      AmountField(controller: _amount, onChanged: (_) => setState(() {})),
+                      AmountField(
+                        controller: _amount,
+                        onChanged: (_) => setState(() {}),
+                      ),
                       const SizedBox(height: 10),
                       ListenableBuilder(
                         listenable: accounts,
-                        builder: (context, _) => _FromAccount(balance: accounts.current?.balance ?? 0),
+                        builder: (context, _) => _FromAccount(
+                          balance: accounts.current?.balance ?? 0,
+                        ),
                       ),
                     ],
                   ),
@@ -98,7 +115,9 @@ class _PayAmountScreenState extends State<PayAmountScreen> {
                             AppButton.primary(
                               label: valid
                                   ? 'Pay ${MoneyFormat.amount(amount)}'
-                                  : (amount > balance ? 'Insufficient funds' : 'Enter an amount'),
+                                  : (amount > balance
+                                        ? 'Insufficient funds'
+                                        : 'Enter an amount'),
                               loading: _sending,
                               onTap: valid ? _pay : null,
                             ),
@@ -139,11 +158,18 @@ class _FromAccount extends StatelessWidget {
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(4),
               gradient: const LinearGradient(
-                colors: [AppColors.cardGradientStart, AppColors.cardGradientEnd],
+                colors: [
+                  AppColors.cardGradientStart,
+                  AppColors.cardGradientEnd,
+                ],
               ),
             ),
             alignment: Alignment.center,
-            child: const LineIcon(LineIconType.card, size: 18, color: Colors.white),
+            child: const LineIcon(
+              LineIconType.card,
+              size: 18,
+              color: Colors.white,
+            ),
           ),
           const SizedBox(width: 12),
           Expanded(
@@ -152,7 +178,10 @@ class _FromAccount extends StatelessWidget {
               children: [
                 Text('From: Checking Account', style: AppTypography.body),
                 const SizedBox(height: 2),
-                Text('Available ${MoneyFormat.amount(balance)}', style: AppTypography.bodySecondary.copyWith(fontSize: 14)),
+                Text(
+                  'Available ${MoneyFormat.amount(balance)}',
+                  style: AppTypography.bodySecondary.copyWith(fontSize: 14),
+                ),
               ],
             ),
           ),

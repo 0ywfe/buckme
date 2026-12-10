@@ -22,7 +22,10 @@ class AppCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return DecoratedBox(
-      decoration: BoxDecoration(color: color, borderRadius: BorderRadius.circular(radius)),
+      decoration: BoxDecoration(
+        color: color,
+        borderRadius: BorderRadius.circular(radius),
+      ),
       child: Padding(padding: padding, child: child),
     );
   }
@@ -40,7 +43,9 @@ class PatternBackground extends StatelessWidget {
       color: AppColors.background,
       child: Stack(
         children: [
-          const Positioned.fill(child: LogoPattern(color: AppColors.patternOnLight)),
+          const Positioned.fill(
+            child: LogoPattern(color: AppColors.patternOnLight),
+          ),
           Positioned.fill(child: child),
         ],
       ),
@@ -50,7 +55,12 @@ class PatternBackground extends StatelessWidget {
 
 /// Rounded progress bar (goal progress).
 class GoalProgressBar extends StatelessWidget {
-  const GoalProgressBar({super.key, required this.value, this.width, this.animate = true});
+  const GoalProgressBar({
+    super.key,
+    required this.value,
+    this.width,
+    this.animate = true,
+  });
 
   final double value;
   final double? width;
@@ -66,11 +76,15 @@ class GoalProgressBar extends StatelessWidget {
         child: Stack(
           children: [
             Positioned.fill(
-              child: ColoredBox(color: AppColors.primary.withValues(alpha: 0.15)),
+              child: ColoredBox(
+                color: AppColors.primary.withValues(alpha: 0.15),
+              ),
             ),
             TweenAnimationBuilder<double>(
               tween: Tween(end: value.clamp(0, 1)),
-              duration: animate ? const Duration(milliseconds: 700) : Duration.zero,
+              duration: animate
+                  ? const Duration(milliseconds: 700)
+                  : Duration.zero,
               curve: Curves.easeOutCubic,
               builder: (context, v, _) => FractionallySizedBox(
                 widthFactor: v,

@@ -16,11 +16,16 @@ class MascotPainter extends CustomPainter {
     required this.time,
     required this.mascotHeight,
     this.groundFraction = 0.84,
+    this.crowned = false,
   }) : super(repaint: time);
 
   final ValueListenable<double> time;
   final double mascotHeight;
   final double groundFraction;
+
+  /// Premium: a gold crown on the bowl, painted in body space so it rides
+  /// every squash, stretch and lean (photo IMG_2402).
+  final bool crowned;
 
   static final Path _front = _buildFront();
   static const _extrude = Offset(-7, -1.6);
@@ -28,11 +33,19 @@ class MascotPainter extends CustomPainter {
   static Path _buildFront() {
     // Proportions from 7652/7664: short thick stem, large bowl.
     final stem = Path()
-      ..addRRect(RRect.fromLTRBAndCorners(14, 14, 46, 112,
+      ..addRRect(
+        RRect.fromLTRBAndCorners(
+          14,
+          14,
+          46,
+          112,
           topLeft: const Radius.circular(16),
           topRight: const Radius.circular(16),
-          bottomLeft: const Radius.circular(20)));
-    final bowl = Path()..addOval(Rect.fromCircle(center: const Offset(60, 78), radius: 42));
+          bottomLeft: const Radius.circular(20),
+        ),
+      );
+    final bowl = Path()
+      ..addOval(Rect.fromCircle(center: const Offset(60, 78), radius: 42));
     return Path.combine(PathOperation.union, stem, bowl);
   }
 
@@ -62,6 +75,7 @@ class MascotPainter extends CustomPainter {
     canvas.translate(-MascotTimeline.anchor.dx, -MascotTimeline.anchor.dy);
     _paintBody(canvas);
     _paintFace(canvas, t, lean);
+    if (crowned) _paintCrown(canvas);
     canvas.restore();
 
     if (MascotTimeline.coinVisible(t)) {
@@ -78,10 +92,16 @@ class MascotPainter extends CustomPainter {
     final sh = MascotTimeline.shadow(t);
     final w = 78 * s * sh.dx;
     final paint = Paint()
-      ..color = AppColors.groundShadow.withValues(alpha: AppColors.groundShadow.a * sh.dy)
+      ..color = AppColors.groundShadow.withValues(
+        alpha: AppColors.groundShadow.a * sh.dy,
+      )
       ..maskFilter = MaskFilter.blur(BlurStyle.normal, 1.2 * s);
     canvas.drawOval(
-      Rect.fromCenter(center: ground.translate(2 * s, 0), width: w, height: 6.5 * s),
+      Rect.fromCenter(
+        center: ground.translate(2 * s, 0),
+        width: w,
+        height: 6.5 * s,
+      ),
       paint,
     );
   }
@@ -136,8 +156,14 @@ class MascotPainter extends CustomPainter {
     );
   }
 
-  void _paintEye(Canvas canvas, Offset c, double lid, double gaze,
-      {required bool left, double side = 0}) {
+  void _paintEye(
+    Canvas canvas,
+    Offset c,
+    double lid,
+    double gaze, {
+    required bool left,
+    double side = 0,
+  }) {
     const w = 18.0, h = 15.0;
     final eyeRect = Rect.fromCenter(center: c, width: w, height: h);
     final ink = Paint()
@@ -149,8 +175,16 @@ class MascotPainter extends CustomPainter {
     if (lid >= 0.98) {
       // Closed: lid line + lower lash line ("= =" in 7650).
       final y = c.dy + 0.5;
-      canvas.drawLine(Offset(c.dx - w / 2 + 0.5, y - 1.6), Offset(c.dx + w / 2 - 0.5, y - 1.6), ink);
-      canvas.drawLine(Offset(c.dx - w / 2 + 2, y + 1.8), Offset(c.dx + w / 2 - 2, y + 1.8), ink..strokeWidth = 1.2);
+      canvas.drawLine(
+        Offset(c.dx - w / 2 + 0.5, y - 1.6),
+        Offset(c.dx + w / 2 - 0.5, y - 1.6),
+        ink,
+      );
+      canvas.drawLine(
+        Offset(c.dx - w / 2 + 2, y + 1.8),
+        Offset(c.dx + w / 2 - 2, y + 1.8),
+        ink..strokeWidth = 1.2,
+      );
       return;
     }
 
@@ -161,9 +195,16 @@ class MascotPainter extends CustomPainter {
     canvas.clipPath(eye);
     // Pupil, low in the eye (gloomy look), drifting down toward the coin.
     // Pupil, low in the eye (gloomy look), drifting toward the coin.
-    final pupil = Offset(c.dx + (left ? 0.3 : -0.3) + 2.2 * side, c.dy + 2.2 + 1.2 * gaze + 0.6 * side);
+    final pupil = Offset(
+      c.dx + (left ? 0.3 : -0.3) + 2.2 * side,
+      c.dy + 2.2 + 1.2 * gaze + 0.6 * side,
+    );
     canvas.drawCircle(pupil, 3.5, Paint()..color = AppColors.mascotInk);
-    canvas.drawCircle(pupil.translate(-0.9, -1), 0.8, Paint()..color = Colors.white);
+    canvas.drawCircle(
+      pupil.translate(-0.9, -1),
+      0.8,
+      Paint()..color = Colors.white,
+    );
 
     // Upper lid, slanted downward toward the outer corner (sad/annoyed).
     final edgeY = eyeRect.top + h * lid;
@@ -177,7 +218,11 @@ class MascotPainter extends CustomPainter {
       ..lineTo(outer - (left ? 2 : -2), edgeY + tilt)
       ..close();
     canvas.drawPath(lidPath, Paint()..color = AppColors.mascotLid);
-    canvas.drawLine(Offset(outer, edgeY + tilt), Offset(inner, edgeY - tilt), ink);
+    canvas.drawLine(
+      Offset(outer, edgeY + tilt),
+      Offset(inner, edgeY - tilt),
+      ink,
+    );
     canvas.restore();
 
     canvas.drawPath(
@@ -206,14 +251,22 @@ class MascotPainter extends CustomPainter {
     // Edge thickness, visible when the coin turns.
     final edgeShift = (1 - fx) * 2.4 + 1.0;
     canvas.drawOval(
-      Rect.fromCenter(center: Offset(edgeShift, 0), width: 2 * r * fx, height: 2 * r),
+      Rect.fromCenter(
+        center: Offset(edgeShift, 0),
+        width: 2 * r * fx,
+        height: 2 * r,
+      ),
       Paint()..color = AppColors.coinRim,
     );
     canvas.drawRect(
       Rect.fromLTRB(0, -r, edgeShift, r),
       Paint()..color = AppColors.coinRim,
     );
-    final faceRect = Rect.fromCenter(center: Offset.zero, width: 2 * r * fx, height: 2 * r);
+    final faceRect = Rect.fromCenter(
+      center: Offset.zero,
+      width: 2 * r * fx,
+      height: 2 * r,
+    );
     canvas.drawOval(
       faceRect,
       Paint()
@@ -232,12 +285,19 @@ class MascotPainter extends CustomPainter {
       canvas.skew(-0.5, 0);
       canvas.drawRect(
         Rect.fromLTRB(-r * 0.3, -r * 1.2, r * 0.3, r * 1.2),
-        Paint()..color = Colors.white.withValues(alpha: 0.9 * math.sin(math.pi * shine)),
+        Paint()
+          ..color = Colors.white.withValues(
+            alpha: 0.9 * math.sin(math.pi * shine),
+          ),
       );
       canvas.restore();
     }
     canvas.drawOval(
-      Rect.fromCenter(center: Offset.zero, width: 2 * r * fx * 0.72, height: 2 * r * 0.72),
+      Rect.fromCenter(
+        center: Offset.zero,
+        width: 2 * r * fx * 0.72,
+        height: 2 * r * 0.72,
+      ),
       Paint()
         ..style = PaintingStyle.stroke
         ..strokeWidth = 0.8
@@ -265,7 +325,8 @@ class MascotPainter extends CustomPainter {
     canvas.restore();
 
     final sparkle = MascotTimeline.coinSparkle(t);
-    if (sparkle > 0) _paintSparkle(canvas, pos.translate(r * 0.75, -r * 0.2), sparkle);
+    if (sparkle > 0)
+      _paintSparkle(canvas, pos.translate(r * 0.75, -r * 0.2), sparkle);
   }
 
   /// Four-point star with a soft glow.
@@ -288,7 +349,50 @@ class MascotPainter extends CustomPainter {
     canvas.drawPath(star, Paint()..color = Colors.white.withValues(alpha: k));
   }
 
+  void _paintCrown(Canvas canvas) {
+    // Sits tilted on the top-right of the bowl (bowl centre 60,78, radius 42).
+    canvas.save();
+    canvas.translate(70, 38);
+    canvas.rotate(0.28);
+    final crown = Path()
+      ..moveTo(-15, 0)
+      ..lineTo(-17, -15)
+      ..lineTo(-8, -7)
+      ..lineTo(0, -19)
+      ..lineTo(8, -7)
+      ..lineTo(17, -15)
+      ..lineTo(15, 0)
+      ..close();
+    canvas.drawPath(
+      crown.shift(const Offset(-2, 1)),
+      Paint()..color = AppColors.coinRim,
+    );
+    canvas.drawPath(crown, Paint()..color = AppColors.coin);
+    canvas.drawRect(
+      const Rect.fromLTRB(-15, -4, 15, 0),
+      Paint()..color = AppColors.coinRim,
+    );
+    for (final x in const [-9.0, 0.0, 9.0]) {
+      canvas.drawCircle(
+        Offset(x, -2),
+        1.8,
+        Paint()..color = const Color(0xFFE0307A),
+      );
+    }
+    for (final tip in const [
+      Offset(-17, -15),
+      Offset(0, -19),
+      Offset(17, -15),
+    ]) {
+      canvas.drawCircle(tip, 2.2, Paint()..color = AppColors.coinLight);
+    }
+    canvas.restore();
+  }
+
   @override
   bool shouldRepaint(MascotPainter old) =>
-      old.mascotHeight != mascotHeight || old.groundFraction != groundFraction || old.time != time;
+      old.mascotHeight != mascotHeight ||
+      old.groundFraction != groundFraction ||
+      old.time != time ||
+      old.crowned != crowned;
 }

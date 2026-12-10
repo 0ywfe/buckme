@@ -11,7 +11,9 @@ class Pressable extends StatefulWidget {
     super.key,
     required this.child,
     required this.onTap,
-    this.borderRadius = const BorderRadius.all(Radius.circular(AppDimens.radiusCard)),
+    this.borderRadius = const BorderRadius.all(
+      Radius.circular(AppDimens.radiusCard),
+    ),
     this.outlineColor = AppColors.focusOutline,
     this.enabled = true,
     this.semanticLabel,

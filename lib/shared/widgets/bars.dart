@@ -9,10 +9,22 @@ import 'buckme_logo.dart';
 
 /// Home header: logo on the left, overlapping family avatars on the right.
 class HomeHeader extends StatelessWidget {
-  const HomeHeader({super.key, required this.members, this.onAvatarsTap});
+  const HomeHeader({
+    super.key,
+    required this.members,
+    this.onAvatarsTap,
+    this.tierLabel,
+    this.onLogoTap,
+  });
 
   final List<FamilyMember> members;
   final VoidCallback? onAvatarsTap;
+
+  /// Shown as a navy pill in the middle (Premium only).
+  final String? tierLabel;
+
+  /// Demo: switches between account levels.
+  final VoidCallback? onLogoTap;
 
   @override
   Widget build(BuildContext context) {
@@ -26,8 +38,31 @@ class HomeHeader extends StatelessWidget {
             padding: const EdgeInsets.symmetric(horizontal: 16),
             child: Row(
               children: [
-                const BuckmeLogo(height: 27, color: AppColors.primary),
+                GestureDetector(
+                  onTap: onLogoTap,
+                  child: const BuckmeLogo(height: 27, color: AppColors.primary),
+                ),
                 const Spacer(),
+                if (tierLabel != null)
+                  Container(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 14,
+                      vertical: 4,
+                    ),
+                    decoration: BoxDecoration(
+                      color: const Color(0xFF1B1A4A),
+                      borderRadius: BorderRadius.circular(AppDimens.radiusPill),
+                      border: Border.all(color: AppColors.primary, width: 1.5),
+                    ),
+                    child: Text(
+                      tierLabel!,
+                      style: AppTypography.body.copyWith(
+                        color: Colors.white,
+                        fontWeight: FontWeight.w600,
+                      ),
+                    ),
+                  ),
+                if (tierLabel != null) const Spacer(),
                 GestureDetector(
                   onTap: onAvatarsTap,
                   child: AvatarStack(members: members),
@@ -68,8 +103,11 @@ class AppNavBar extends StatelessWidget {
                 child: IconButton(
                   onPressed: onBack ?? () => Navigator.of(context).maybePop(),
                   tooltip: 'Back',
-                  icon: const Icon(Icons.arrow_back_ios_new_rounded,
-                      size: 22, color: AppColors.primary),
+                  icon: const Icon(
+                    Icons.arrow_back_ios_new_rounded,
+                    size: 22,
+                    color: AppColors.primary,
+                  ),
                 ),
               ),
             ],

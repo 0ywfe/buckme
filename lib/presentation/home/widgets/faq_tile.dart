@@ -22,12 +22,19 @@ class FaqTile extends StatelessWidget {
       child: Container(
         constraints: const BoxConstraints(minHeight: 50),
         padding: const EdgeInsets.fromLTRB(16, 10, 10, 10),
-        decoration: const BoxDecoration(color: AppColors.surfaceTranslucent, borderRadius: _radius),
+        decoration: const BoxDecoration(
+          color: AppColors.surfaceTranslucent,
+          borderRadius: _radius,
+        ),
         child: Row(
           children: [
             Expanded(child: Text(label, style: AppTypography.body)),
             const SizedBox(width: 8),
-            const Icon(Icons.chevron_right_rounded, size: 28, color: AppColors.textSecondary),
+            const Icon(
+              Icons.chevron_right_rounded,
+              size: 28,
+              color: AppColors.textSecondary,
+            ),
           ],
         ),
       ),

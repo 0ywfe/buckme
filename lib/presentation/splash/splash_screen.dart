@@ -53,10 +53,16 @@ class _SplashScreenState extends State<SplashScreen> {
                     children: [
                       Padding(
                         padding: EdgeInsets.only(left: w * 0.05),
-                        child: BuckmeLogo(height: w * 0.38 / BrandAssets.markAspect, color: cream),
+                        child: BuckmeLogo(
+                          height: w * 0.38 / BrandAssets.markAspect,
+                          color: cream,
+                        ),
                       ),
                       SizedBox(height: w * 0.065),
-                      BuckmeWordmark(height: w * 0.63 / BrandAssets.wordmarkAspect, color: cream),
+                      BuckmeWordmark(
+                        height: w * 0.63 / BrandAssets.wordmarkAspect,
+                        color: cream,
+                      ),
                     ],
                   ),
                 );
