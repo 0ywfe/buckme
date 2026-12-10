@@ -3,37 +3,55 @@ import 'package:flutter/services.dart';
 
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_theme.dart';
+import 'family_savings_video_data.dart';
 
-/// "Video del conto di risparmio per famiglie" (8003).
-///
-/// Only the first frame is known: it is rebuilt as a vector scene with a
-/// simulated progress bar. When the MP4 is provided (docs/02 §C8) replace
-/// [_SkyScene] with a `video_player` widget, keeping the same chrome.
+/// "Family Savings Video": the in-game ad, replayed from a burst of photos of
+/// it. Each frame is shown from its own capture time and the lyrics run as
+/// subtitles (family_savings_video_data.dart). Tap to pause or resume; once it
+/// ends, a tap replays it.
 class VideoScreen extends StatefulWidget {
   const VideoScreen({super.key});
-
-  /// Placeholder duration until the real video is available.
-  static const mockDuration = Duration(seconds: 30);
 
   @override
   State<VideoScreen> createState() => _VideoScreenState();
 }
 
-class _VideoScreenState extends State<VideoScreen> with SingleTickerProviderStateMixin {
-  late final AnimationController _progress =
-      AnimationController(vsync: this, duration: VideoScreen.mockDuration)..forward();
+class _VideoScreenState extends State<VideoScreen>
+    with SingleTickerProviderStateMixin {
+  late final AnimationController _clock = AnimationController(
+    vsync: this,
+    duration: const Duration(milliseconds: familySavingsVideoDurationMs),
+  );
+  bool _started = false;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (_started) return;
+    _started = true;
+    // Decode every frame up front so playback never waits on a JPEG.
+    final precaches = [
+      for (var i = 0; i < familySavingsVideoFrameStartsMs.length; i++)
+        precacheImage(AssetImage(familySavingsVideoFrameAsset(i)), context),
+    ];
+    Future.wait(precaches).whenComplete(() {
+      if (mounted) _clock.forward();
+    });
+  }
 
   void _togglePlay() {
-    if (_progress.isAnimating) {
-      _progress.stop();
-    } else if (_progress.value < 1) {
-      _progress.forward();
+    if (_clock.isAnimating) {
+      _clock.stop();
+    } else if (_clock.value >= 1) {
+      _clock.forward(from: 0);
+    } else {
+      _clock.forward();
     }
   }
 
   @override
   void dispose() {
-    _progress.dispose();
+    _clock.dispose();
     super.dispose();
   }
 
@@ -43,19 +61,45 @@ class _VideoScreenState extends State<VideoScreen> with SingleTickerProviderStat
     return AnnotatedRegion<SystemUiOverlayStyle>(
       value: AppTheme.lightOverlay,
       child: Scaffold(
+        backgroundColor: Colors.black,
         body: GestureDetector(
           behavior: HitTestBehavior.opaque,
           onTap: _togglePlay,
-          child: Stack(
-            children: [
-              const Positioned.fill(child: RepaintBoundary(child: _SkyScene())),
-              Positioned(
-                left: 4,
-                right: 4,
-                bottom: 6 + bottom,
-                child: _ProgressBar(progress: _progress),
-              ),
-            ],
+          child: AnimatedBuilder(
+            animation: _clock,
+            builder: (context, _) {
+              final ms = (_clock.value * familySavingsVideoDurationMs).round();
+              final cue = _cueAt(ms);
+              return Stack(
+                children: [
+                  Positioned.fill(
+                    child: Image.asset(
+                      familySavingsVideoFrameAsset(_frameAt(ms)),
+                      fit: BoxFit.cover,
+                      gaplessPlayback: true,
+                    ),
+                  ),
+                  if (cue != null)
+                    Positioned(
+                      left: 16,
+                      right: 16,
+                      bottom: 40 + bottom,
+                      child: _Subtitle(text: cue.text),
+                    ),
+                  Positioned(
+                    left: 4,
+                    right: 4,
+                    bottom: 6 + bottom,
+                    child: SizedBox(
+                      height: 12,
+                      child: CustomPaint(
+                        painter: _ProgressPainter(_clock.value),
+                      ),
+                    ),
+                  ),
+                ],
+              );
+            },
           ),
         ),
       ),
@@ -63,18 +107,53 @@ class _VideoScreenState extends State<VideoScreen> with SingleTickerProviderStat
   }
 }
 
-class _ProgressBar extends StatelessWidget {
-  const _ProgressBar({required this.progress});
+/// Index of the last frame whose start time is at or before [ms].
+int _frameAt(int ms) {
+  var lo = 0, hi = familySavingsVideoFrameStartsMs.length - 1;
+  while (lo < hi) {
+    final mid = (lo + hi + 1) >> 1;
+    if (familySavingsVideoFrameStartsMs[mid] <= ms) {
+      lo = mid;
+    } else {
+      hi = mid - 1;
+    }
+  }
+  return lo;
+}
 
-  final Animation<double> progress;
+VideoCue? _cueAt(int ms) {
+  for (final cue in familySavingsVideoCues) {
+    if (ms >= cue.startMs && ms < cue.endMs) return cue;
+  }
+  return null;
+}
+
+class _Subtitle extends StatelessWidget {
+  const _Subtitle({required this.text});
+
+  final String text;
 
   @override
   Widget build(BuildContext context) {
-    return SizedBox(
-      height: 12,
-      child: AnimatedBuilder(
-        animation: progress,
-        builder: (context, _) => CustomPaint(painter: _ProgressPainter(progress.value)),
+    return Center(
+      child: DecoratedBox(
+        decoration: BoxDecoration(
+          color: Colors.black.withValues(alpha: 0.55),
+          borderRadius: BorderRadius.circular(6),
+        ),
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+          child: Text(
+            text,
+            textAlign: TextAlign.center,
+            style: const TextStyle(
+              color: Colors.white,
+              fontSize: 16,
+              fontWeight: FontWeight.w600,
+              height: 1.3,
+            ),
+          ),
+        ),
       ),
     );
   }
@@ -88,64 +167,29 @@ class _ProgressPainter extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
     final cy = size.height / 2;
-    final track = RRect.fromLTRBR(0, cy - 4, size.width, cy + 4, const Radius.circular(4));
-    canvas.drawRRect(track, Paint()..color = AppColors.videoTrack.withValues(alpha: 0.9));
+    final track = RRect.fromLTRBR(
+      0,
+      cy - 4,
+      size.width,
+      cy + 4,
+      const Radius.circular(4),
+    );
+    canvas.drawRRect(
+      track,
+      Paint()..color = AppColors.videoTrack.withValues(alpha: 0.9),
+    );
     final x = 7 + (size.width - 14) * value;
     canvas.drawRRect(
       RRect.fromLTRBR(0, cy - 4, x, cy + 4, const Radius.circular(4)),
       Paint()..color = AppColors.videoPlayhead.withValues(alpha: 0.35),
     );
-    canvas.drawCircle(Offset(x, cy), 4, Paint()..color = AppColors.videoPlayhead);
+    canvas.drawCircle(
+      Offset(x, cy),
+      4,
+      Paint()..color = AppColors.videoPlayhead,
+    );
   }
 
   @override
   bool shouldRepaint(_ProgressPainter old) => old.value != value;
-}
-
-/// First frame of the video: pink sky, violet sun, cream clouds.
-class _SkyScene extends StatelessWidget {
-  const _SkyScene();
-
-  @override
-  Widget build(BuildContext context) => CustomPaint(painter: _SkyPainter());
-}
-
-class _SkyPainter extends CustomPainter {
-  @override
-  void paint(Canvas canvas, Size size) {
-    final w = size.width, h = size.height;
-    canvas.drawRect(
-      Offset.zero & size,
-      Paint()
-        ..shader = const LinearGradient(
-          begin: Alignment.topCenter,
-          end: Alignment.bottomCenter,
-          colors: [AppColors.skyTop, AppColors.skyBottom],
-        ).createShader(Offset.zero & size),
-    );
-    canvas.drawCircle(Offset(w * 0.73, h * 0.24), w * 0.135, Paint()..color = AppColors.sun);
-
-    final cloud = Paint()..color = AppColors.cloud;
-    _cloud(canvas, cloud, left: -w * 0.05, bottom: h * 0.455, width: w * 0.58);
-    _cloud(canvas, cloud, left: w * 0.6, bottom: h * 0.62, width: w * 0.33);
-    _cloud(canvas, cloud, left: w * 0.09, bottom: h * 0.695, width: w * 0.2);
-    _cloud(canvas, cloud, left: w * 0.38, bottom: h * 1.01, width: w * 0.36);
-  }
-
-  /// Flat-bottomed cartoon cloud: three domes on a rounded base.
-  void _cloud(Canvas canvas, Paint paint, {required double left, required double bottom, required double width}) {
-    final base = width * 0.2;
-    final path = Path()
-      ..addRRect(RRect.fromLTRBR(left, bottom - base, left + width, bottom, Radius.circular(base / 2)))
-      ..addOval(Rect.fromCircle(center: Offset(left + width * 0.24, bottom - base * 1.05), radius: width * 0.17))
-      ..addOval(Rect.fromCircle(center: Offset(left + width * 0.5, bottom - base * 1.55), radius: width * 0.25))
-      ..addOval(Rect.fromCircle(center: Offset(left + width * 0.77, bottom - base * 1.0), radius: width * 0.17));
-    canvas.save();
-    canvas.clipRect(Rect.fromLTRB(left - width, bottom - width * 2, left + width * 2, bottom));
-    canvas.drawPath(path, paint);
-    canvas.restore();
-  }
-
-  @override
-  bool shouldRepaint(_SkyPainter oldDelegate) => false;
 }
